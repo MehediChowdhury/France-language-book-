@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <!-- Viewport configuration for responsive mobile, tablet, and desktop layouts -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফরাসি ভাষা শেখার পূর্ণাঙ্গ অ্যাপ</title>
+  <style>
+    /* =====================================================================
+       CSS VARIABLES & DESIGN TOKENS (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --bg-accent-soft: #e8f0fe;
+      --bg-reason: #fff8e6;
+      --border-reason: #e0a800;
+      --bg-success-soft: #e9f9ef;
+      --border-success: #1e8e3e;
+      --bg-danger-soft: #fdecea;
+      --border-danger: #d93025;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-primary: #1a4b9c;
+      --text-secondary: #0f766e;
+      --text-pron: #b42318;
+      --border-color: #d8e0ea;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    body.dark-theme {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-accent-soft: #172554;
+      --bg-reason: #2a210b;
+      --border-reason: #eab308;
+      --bg-success-soft: #0d2b1d;
+      --border-success: #22c55e;
+      --bg-danger-soft: #2e1215;
+      --border-danger: #ef4444;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-primary: #60a5fa;
+      --text-secondary: #2dd4bf;
+      --text-pron: #fda4af;
+      --border-color: #273449;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .fr-word {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bn-pron {
+      font-style: italic;
+      color: var(--text-pron);
+      font-weight: 500;
+    }
+
+    .bn-meaning {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       TOP STICKY HEADER & CONTROLS
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .app-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 38px;
+    }
+
+    .btn:hover {
+      border-color: var(--text-primary);
+      background-color: var(--bg-accent-soft);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background-color: var(--text-primary);
+    }
+
+    .btn-audio {
+      padding: 5px 10px;
+      min-height: 32px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-accent-soft);
+      color: var(--text-primary);
+      border: 1px solid rgba(26, 75, 156, 0.25);
+    }
+
+    .btn-audio:hover {
+      background-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--text-primary);
+      border-color: transparent;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+    }
+
+    /* =====================================================================
+       MAIN LAYOUT: SIDEBAR + CONTENT
+       ===================================================================== */
+    .layout-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 112px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 132px);
+      overflow-y: auto;
+    }
+
+    .sidebar-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 8px 8px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-accent-soft);
+      color: var(--text-primary);
+      border-color: rgba(26, 75, 156, 0.25);
+    }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .content-area {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* =====================================================================
+       CARDS, TABLES, REASON BOXES & INTERACTIVE WIDGETS
+       ===================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-accent-soft);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      color: var(--text-primary);
+    }
+
+    .chapter-intro {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .reason-box {
+      margin-top: 14px;
+      background-color: var(--bg-reason);
+      border: 1px solid rgba(224, 168, 0, 0.35);
+      border-left: 4px solid var(--border-reason);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .reason-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .reason-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .reason-box li {
+      margin-bottom: 4px;
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 10px;
+    }
+
+    .alpha-tile {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .alpha-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--text-primary);
+      background-color: var(--bg-accent-soft);
+    }
+
+    .alpha-letter {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .rule-card {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .verb-block {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .verb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .phrase-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .phrase-card {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dialogue-box {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dialogue-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .dialogue-line {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .speaker-pill {
+      display: inline-block;
+      background-color: var(--bg-accent-soft);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* =====================================================================
+       SENTENCE BUILDER, CHECKLIST & QUIZ
+       ===================================================================== */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .select-control {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .builder-output {
+      background-color: var(--bg-accent-soft);
+      border: 1px solid rgba(26, 75, 156, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .checklist-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: var(--bg-success-soft);
+      border-color: var(--border-success);
+      color: var(--text-main);
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: var(--bg-danger-soft);
+      border-color: var(--border-danger);
+      color: var(--text-main);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      background-color: var(--bg-reason);
+      border-left: 4px solid var(--border-reason);
+    }
+
+    /* Toast message box (replaces alert()) */
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      max-width: 340px;
+      background-color: #111827;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .toast-box.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS & PRINT STYLES
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .layout-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-nav-toggle {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        display: none;
+        position: static;
+        max-height: none;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+    }
+
+    @media print {
+      .app-header, .sidebar, .btn-audio, .toast-box, .quiz-section, .checklist-box, .no-print {
+        display: none !important;
+      }
+      .layout-shell {
+        display: block;
+        padding: 0;
+      }
+      .chapter-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 18px;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-blocking message box -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">ফরাসি ভাষা শেখার পূর্ণাঙ্গ অ্যাপ</h1>
+          <p class="app-subtitle">অধ্যায় ১ থেকে ১২ • বাংলা উচ্চারণ, অর্থ, ভিন্নতার কারণ, অডিও, বাক্য নির্মাতা, চেকলিস্ট ও কুইজ</p>
+        </div>
+        <div class="header-actions no-print">
+          <button id="speedToggleBtn" type="button" class="btn">গতি: স্বাভাবিক (1.0x)</button>
+          <button id="themeToggleBtn" type="button" class="btn">ডার্ক / লাইট থিম</button>
+          <button id="printPdfBtn" type="button" class="btn btn-primary">প্রিন্ট / PDF সংরক্ষণ</button>
+        </div>
+      </div>
+
+      <div class="search-row no-print">
+        <button id="mobileNavBtn" type="button" class="btn mobile-nav-toggle">☰ অধ্যায় তালিকা</button>
+        <div class="search-box">
+          <input id="globalSearchInput" type="search" class="search-input" placeholder="সব ১২টি অধ্যায়, ভার্ব, শব্দার্থ, বাক্য বা কথোপকথনে খুঁজুন (যেমন: aller, parce que, কাজ, কফি)..." />
+          <button id="clearSearchBtn" type="button" class="search-clear" title="খোঁজা মুছুন">✕</button>
+        </div>
+        <button id="showAllChaptersBtn" type="button" class="btn">সব অধ্যায় দেখুন</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="layout-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebarNav" class="sidebar no-print" aria-label="অধ্যায় নেভিগেশন">
+      <div class="sidebar-heading">অধ্যায় ও টুলস</div>
+      <nav id="chapterNavList" class="nav-list"></nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="content-area">
+      <!-- Instant Search Results Card -->
+      <section id="searchResultsCard" class="card" style="display: none;">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">তাৎক্ষণিক অনুসন্ধান</span>
+            <h2 class="chapter-title">অনুসন্ধানের ফলাফল (<span id="searchCount">0</span>)</h2>
+          </div>
+          <button id="closeSearchBtn" type="button" class="btn">বন্ধ করুন</button>
+        </div>
+        <div id="searchResultsBody"></div>
+      </section>
+
+      <!-- Block-by-block Sentence Builder Card -->
+      <section id="sentenceBuilderSection" class="card">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">ইন্টারেক্টিভ টুল</span>
+            <h2 class="chapter-title">ব্লক বাই ব্লক সেন্টেন্স বিল্ডার</h2>
+            <p class="chapter-intro">সাবজেক্ট + ভার্ব/কর্ম + সংযোগ/সময়/স্থান বেছে নিয়ে নিজেই ফরাসি বাক্য তৈরি করো ও উচ্চারণ শোনো।</p>
+          </div>
+        </div>
+        <div class="builder-grid">
+          <div>
+            <label for="sbSubjectSelect" class="field-label">১. সাবজেক্ট (কে কাজ করে?)</label>
+            <select id="sbSubjectSelect" class="select-control"></select>
+          </div>
+          <div>
+            <label for="sbVerbSelect" class="field-label">২. ভার্ব ও কাজের অংশ</label>
+            <select id="sbVerbSelect" class="select-control"></select>
+          </div>
+          <div>
+            <label for="sbTailSelect" class="field-label">৩. সংযোগ শব্দ / সময় / স্থান</label>
+            <select id="sbTailSelect" class="select-control"></select>
+          </div>
+        </div>
+        <div id="sbOutputBox" class="builder-output"></div>
+      </section>
+
+      <!-- Dynamic Chapters 1–12 Container -->
+      <div id="chaptersContainer"></div>
+
+      <!-- Interactive Self-Check Quiz Section -->
+      <section id="quizSection" class="card quiz-section">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">নিজেকে যাচাই</span>
+            <h2 class="chapter-title">ফরাসি ভাষা কুইজ ও স্কোর ট্র্যাকার</h2>
+            <p class="chapter-intro">প্রতিটি প্রশ্নের সঠিক উত্তর বেছে নিয়ে ব্যাখ্যা ও ভিন্নতার কারণ দেখো।</p>
+          </div>
+          <button id="resetQuizBtn" type="button" class="btn">কুইজ রিসেট করুন</button>
+        </div>
+        <div id="quizScoreSummary" class="reason-box" style="margin-top: 0; margin-bottom: 14px;"></div>
+        <div id="quizQuestionsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. COMPLETE 12-CHAPTER CURRICULUM DATA & INTERACTIVE DEFINITIONS
+       ===================================================================== */
+    const CURRICULUM = {
+      chapters: [
+        {
+          id: 'ch1',
+          num: 1,
+          shortLabel: 'অধ্যায় ১: অ্যালফাবেট',
+          title: 'অধ্যায় ১: ফরাসি অ্যালফাবেট (A–Z) ও ৩টি উচ্চারণের নিয়ম',
+          intro: 'ফরাসিতে ২৬টি অক্ষর রয়েছে। নিচের যেকোনো অক্ষরে ক্লিক করে ফরাসি উচ্চারণ শোনা যাবে।',
+          alphabet: [
+            { letter: 'A', pron: 'আ' }, { letter: 'B', pron: 'বে' }, { letter: 'C', pron: 'সে' },
+            { letter: 'D', pron: 'দে' }, { letter: 'E', pron: 'অ / ই' }, { letter: 'F', pron: 'এফ' },
+            { letter: 'G', pron: 'জে' }, { letter: 'H', pron: 'আশ' }, { letter: 'I', pron: 'ই' },
+            { letter: 'J', pron: 'জি / জ্' }, { letter: 'K', pron: 'কা' }, { letter: 'L', pron: 'এল' },
+            { letter: 'M', pron: 'এম' }, { letter: 'N', pron: 'এন' }, { letter: 'O', pron: 'ও' },
+            { letter: 'P', pron: 'পে' }, { letter: 'Q', pron: 'কিউ' }, { letter: 'R', pron: 'এয়র / গলার হালকা র' },
+            { letter: 'S', pron: 'এস' }, { letter: 'T', pron: 'তে' }, { letter: 'U', pron: "উ — ঠোঁট গোল করে 'ই'" },
+            { letter: 'V', pron: 'ভে' }, { letter: 'W', pron: 'দুবল ভে' }, { letter: 'X', pron: 'ইক্স' },
+            { letter: 'Y', pron: 'ইগ্রেক' }, { letter: 'Z', pron: 'জেদ' }
+          ],
+          rules: [
+            {
+              title: '১. শব্দের শেষের ব্যঞ্জনবর্ণ (s, t, d, x, z) সাধারণত উচ্চারিত হয় না',
+              example: 'Parles (পার্ল), Fait (ফে), Vous (ভু)',
+              reason: 'বাক্যের শব্দগুলো একটানে ও মসৃণভাবে বলার জন্য শব্দের শেষের সাধারণ ব্যঞ্জনবর্ণগুলো অনুচ্চারিত থাকে।'
+            },
+            {
+              title: '২. স্বরবর্ণের পর n বা m থাকলে নাকের সুর (ঁ) হয়',
+              example: 'Bon (বঁ), Un (আঁ), Dans (দঁ)',
+              reason: 'ফরাসি ভাষায় nasal vowel থাকায় আলাদা করে “ন” বা “ম” না বলে স্বরের সাথে নাক দিয়ে উচ্চারণ করা হয়।'
+            },
+            {
+              title: "৩. দুটি স্বরবর্ণ পাশাপাশি এলে প্রথমটির শেষ অক্ষর বাদ পড়ে অ্যাপোস্ট্রফি (') বসে",
+              example: "Je + ai → J'ai (জে)",
+              reason: 'দুটি স্বরবর্ণ পরপর এলে উচ্চারণে ছেদ বা জড়তা আসে বলে প্রথম স্বরবর্ণ বাদ দিয়ে যুক্ত করা হয়।'
+            }
+          ],
+          reasons: [
+            'ইংরেজি ও ফরাসির বানান প্রায় একই হলেও উচ্চারণ আলাদা; বিশেষত U (ঠোঁট গোল করে উ/ই-এর মাঝামাঝি) এবং R (গলার হালকা কম্পন) বাংলা থেকে ভিন্ন।',
+            'শেষের ব্যঞ্জনবর্ণ নীরব থাকা ও নাকের সুরের কারণে বানান দেখে অনুমান না করে নিয়ম ও উচ্চারণ শুনে শেখা জরুরি।'
+          ],
+          checklist: [
+            'A থেকে Z পর্যন্ত সব অক্ষরের নাম ও উচ্চারণ জোরে পড়েছি।',
+            'শেষের ব্যঞ্জনবর্ণ নীরব থাকা, নাকের সুর (ঁ) এবং অ্যাপোস্ট্রফির ৩টি নিয়ম উদাহরণসহ বুঝেছি।'
+          ]
+        },
+        {
+          id: 'ch2',
+          num: 2,
+          shortLabel: 'অধ্যায় ২: সাবজেক্ট',
+          title: 'অধ্যায় ২: সাবজেক্ট প্রোনাউন (Subject Pronouns)',
+          intro: 'বাক্যে কে কাজ করছে তা বোঝাতে ফরাসিতে নিচের সাবজেক্ট প্রোনাউনগুলো ব্যবহৃত হয়।',
+          subjects: [
+            { fr: 'Je', pron: 'জ্য', bn: 'আমি', note: 'স্বরবর্ণের আগে J’ (জ্)' },
+            { fr: 'Tu', pron: 'তু', bn: 'তুমি', note: 'বন্ধু বা পরিচিত মানুষের সাথে' },
+            { fr: 'Il', pron: 'ইল', bn: 'সে', note: 'ছেলে বা পুংলিঙ্গ' },
+            { fr: 'Elle', pron: 'এল', bn: 'সে', note: 'মেয়ে বা স্ত্রীলিঙ্গ' },
+            { fr: 'On', pron: 'অঁ', bn: 'আমরা / লোকজন', note: 'দৈনন্দিন কথ্য ভাষায় সবচেয়ে বেশি ব্যবহৃত' },
+            { fr: 'Nous', pron: 'নু', bn: 'আমরা', note: 'আনুষ্ঠানিক বা লিখিত রূপ' },
+            { fr: 'Vous', pron: 'ভু', bn: 'আপনি / আপনারা', note: 'সম্মানসূচক একবচন বা বহুবচন' },
+            { fr: 'Ils', pron: 'ইল', bn: 'তারা', note: 'সবাই ছেলে অথবা ছেলে-মেয়ে মিশ্র দল' },
+            { fr: 'Elles', pron: 'এল', bn: 'তারা', note: 'সবাই মেয়ে হলে' }
+          ],
+          reasons: [
+            'Tu বনাম Vous: পরিচিত, সমবয়সী বা ঘনিষ্ঠ কাউকে Tu (তু) বলা হয়; অপরিচিত, বয়স্ক, কর্মক্ষেত্র বা সম্মানসূচক ক্ষেত্রে Vous (ভু) ব্যবহার করা হয়।',
+            'Nous বনাম On: বাস্তব কথাবার্তায় ফরাসিরা Nous (নু)-এর বদলে On (অঁ) বেশি ব্যবহার করে, কারণ On-এর সাথে ভার্বের রূপ Il/Elle-এর মতো সহজ থাকে।',
+            'Ils বনাম Elles: দলে একজন ছেলে থাকলেও বহুবচনে Ils (ইল) বসে; শুধু সবাই মেয়ে হলেই Elles (এল) ব্যবহৃত হয়।'
+          ],
+          checklist: [
+            'Je, Tu, Il, Elle, On, Nous, Vous, Ils, Elles—সবগুলোর উচ্চারণ ও অর্থ মুখস্থ করেছি।',
+            'Tu vs Vous, Nous vs On এবং Ils vs Elles-এর ব্যবহারের পার্থক্য বুঝেছি।'
+          ]
+        },
+        {
+          id: 'ch3',
+          num: 3,
+          shortLabel: 'অধ্যায় ৩: ১৯ ভার্ব',
+          title: 'অধ্যায় ৩: দৈনন্দিন কথাবার্তার ১৯টি অপরিহার্য ভার্ব',
+          intro: 'সব সাবজেক্টের সাথে ১৯টি মূল ভার্বের রূপ, বাংলা উচ্চারণ, অর্থ এবং রূপ বদলানোর কারণ নিচে দেওয়া হলো।',
+          verbs: [
+            {
+              num: 1, fr: 'Aller', pron: 'আলে', bn: 'যাওয়া',
+              forms: {
+                je: { fr: 'Je vais', pron: 'জ্য ভে', bn: 'আমি যাই' },
+                tu: { fr: 'Tu vas', pron: 'তু ভা', bn: 'তুমি যাও' },
+                il: { fr: 'Il va', pron: 'ইল ভা', bn: 'সে যায় (ছেলে)' },
+                elle: { fr: 'Elle va', pron: 'এল ভা', bn: 'সে যায় (মেয়ে)' },
+                on_nous: { fr: 'On va / Nous allons', pron: 'অঁ ভা / নু জালোঁ', bn: 'আমরা যাই' },
+                vous: { fr: 'Vous allez', pron: 'ভু জালে', bn: 'আপনি যান / আপনারা যান' },
+                ils: { fr: 'Ils vont', pron: 'ইল ভোঁ', bn: 'তারা যায় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles vont', pron: 'এল ভোঁ', bn: 'তারা যায় (মেয়ে)' }
+              },
+              reason: 'Aller একটি অনিয়মিত (irregular) ভার্ব হওয়ায় সাবজেক্টভেদে vais, va, allons, vont রূপ নেয়।'
+            },
+            {
+              num: 2, fr: 'Faire', pron: 'ফেয়র', bn: 'করা',
+              forms: {
+                je: { fr: 'Je fais', pron: 'জ্য ফে', bn: 'আমি করি' },
+                tu: { fr: 'Tu fais', pron: 'তু ফে', bn: 'তুমি করো' },
+                il: { fr: 'Il fait', pron: 'ইল ফে', bn: 'সে করে (ছেলে)' },
+                elle: { fr: 'Elle fait', pron: 'এল ফে', bn: 'সে করে (মেয়ে)' },
+                on_nous: { fr: 'On fait / Nous faisons', pron: 'অঁ ফে / নু ফ্যজোঁ', bn: 'আমরা করি' },
+                vous: { fr: 'Vous faites', pron: 'ভু ফে', bn: 'আপনি করেন / আপনারা করেন' },
+                ils: { fr: 'Ils font', pron: 'ইল ফোঁ', bn: 'তারা করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles font', pron: 'এল ফোঁ', bn: 'তারা করে (মেয়ে)' }
+              },
+              reason: 'শেষের s ও t উচ্চারিত না হওয়ায় Je fais, Tu fais, Il fait, Vous faites-এর উচ্চারণ “ফে”; কিন্তু Nous faisons-এ e-এর উচ্চারণ “অ”-এর মতো হয়ে “ফ্যজোঁ” হয়।'
+            },
+            {
+              num: 3, fr: 'Avoir', pron: 'আভুয়া', bn: 'থাকা / পাওয়া',
+              forms: {
+                je: { fr: "J'ai", pron: 'জে', bn: 'আমার আছে' },
+                tu: { fr: 'Tu as', pron: 'তু আ', bn: 'তোমার আছে' },
+                il: { fr: 'Il a', pron: 'ইল আ', bn: 'তার আছে (ছেলে)' },
+                elle: { fr: 'Elle a', pron: 'এল আ', bn: 'তার আছে (মেয়ে)' },
+                on_nous: { fr: 'On a / Nous avons', pron: 'অঁ না / নু জাভঁ', bn: 'আমাদের আছে' },
+                vous: { fr: 'Vous avez', pron: 'ভু জাভে', bn: 'আপনার / আপনাদের আছে' },
+                ils: { fr: 'Ils ont', pron: 'ইল জঁ', bn: 'তাদের আছে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles ont', pron: 'এল জঁ', bn: 'তাদের আছে (মেয়ে)' }
+              },
+              reason: 'বয়স, ক্ষুধা বা অনুভূতি বোঝাতে “আমি হই” না বলে “আমার আছে” বলা হয় (J’ai 25 ans)। Nous avons ও Ils ont-এ স্বরবর্ণের আগে s থাকায় “জ্” ধ্বনি যুক্ত হয়।'
+            },
+            {
+              num: 4, fr: 'Être', pron: 'এত্র', bn: 'আছি / হওয়া',
+              forms: {
+                je: { fr: 'Je suis', pron: 'জ্য সুই', bn: 'আমি আছি / আমি হই' },
+                tu: { fr: 'Tu es', pron: 'তু এ', bn: 'তুমি আছো / তুমি হও' },
+                il: { fr: 'Il est', pron: 'ইল এ', bn: 'সে আছে / সে হয় (ছেলে)' },
+                elle: { fr: 'Elle est', pron: 'এল এ', bn: 'সে আছে / সে হয় (মেয়ে)' },
+                on_nous: { fr: 'On est / Nous sommes', pron: 'অঁ নে / নু সম', bn: 'আমরা আছি / আমরা হই' },
+                vous: { fr: 'Vous êtes', pron: 'ভু জে', bn: 'আপনি আছেন / আপনারা আছেন' },
+                ils: { fr: 'Ils sont', pron: 'ইল সঁ', bn: 'তারা আছে / তারা হয় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles sont', pron: 'এল সঁ', bn: 'তারা আছে / তারা হয় (মেয়ে)' }
+              },
+              reason: 'Être অনিয়মিত ভার্ব; Tu es (তু এ) ও Il est (ইল এ)-এর উচ্চারণ “এ” হলেও সাবজেক্ট ও বানান আলাদা।'
+            },
+            {
+              num: 5, fr: 'Parler', pron: 'পার্লে', bn: 'কথা বলা',
+              forms: {
+                je: { fr: 'Je parle', pron: 'জ্য পার্ল', bn: 'আমি কথা বলি' },
+                tu: { fr: 'Tu parles', pron: 'তু পার্ল', bn: 'তুমি কথা বলো' },
+                il: { fr: 'Il parle', pron: 'ইল পার্ল', bn: 'সে কথা বলে (ছেলে)' },
+                elle: { fr: 'Elle parle', pron: 'এল পার্ল', bn: 'সে কথা বলে (মেয়ে)' },
+                on_nous: { fr: 'On parle / Nous parlons', pron: 'অঁ পার্ল / নু পার্লোঁ', bn: 'আমরা কথা বলি' },
+                vous: { fr: 'Vous parlez', pron: 'ভু পার্লে', bn: 'আপনি বলেন / আপনারা বলেন' },
+                ils: { fr: 'Ils parlent', pron: 'ইল পার্ল', bn: 'তারা কথা বলে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles parlent', pron: 'এল পার্ল', bn: 'তারা কথা বলে (মেয়ে)' }
+              },
+              reason: 'নিয়মিত -er ভার্ব হওয়ায় Je, Tu, Il, Elle, Ils, Elles—সবগুলোর উচ্চারণ “পার্ল”, কারণ -e, -es, -ent নীরব থাকে।'
+            },
+            {
+              num: 6, fr: 'Vouloir', pron: 'ভুলুয়া', bn: 'চাওয়া',
+              forms: {
+                je: { fr: 'Je veux', pron: 'জ্য ভ্য', bn: 'আমি চাই' },
+                tu: { fr: 'Tu veux', pron: 'তু ভ্য', bn: 'তুমি চাও' },
+                il: { fr: 'Il veut', pron: 'ইল ভ্য', bn: 'সে চায় (ছেলে)' },
+                elle: { fr: 'Elle veut', pron: 'এল ভ্য', bn: 'সে চায় (মেয়ে)' },
+                on_nous: { fr: 'On veut / Nous voulons', pron: 'অঁ ভ্য / নু ভুলোঁ', bn: 'আমরা চাই' },
+                vous: { fr: 'Vous voulez', pron: 'ভু ভুলে', bn: 'আপনি চান / আপনারা চান' },
+                ils: { fr: 'Ils veulent', pron: 'ইল ভ্যল', bn: 'তারা চায় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles veulent', pron: 'এল ভ্যল', bn: 'তারা চায় (মেয়ে)' }
+              },
+              reason: 'একবচন ও On/Nous-এ উচ্চারণ “ভ্য” হলেও Ils/Elles veulent-এ “ভ্যল” হয়; ভদ্র অনুরোধে Je voudrais বলা হয়।'
+            },
+            {
+              num: 7, fr: 'Pouvoir', pron: 'পুবুয়া', bn: 'পারা',
+              forms: {
+                je: { fr: 'Je peux', pron: 'জ্য প্য', bn: 'আমি পারি' },
+                tu: { fr: 'Tu peux', pron: 'তু প্য', bn: 'তুমি পারো' },
+                il: { fr: 'Il peut', pron: 'ইল প্য', bn: 'সে পারে (ছেলে)' },
+                elle: { fr: 'Elle peut', pron: 'এল প্য', bn: 'সে পারে (মেয়ে)' },
+                on_nous: { fr: 'On peut / Nous pouvons', pron: 'অঁ প্য / নু পুবোঁ', bn: 'আমরা পারি' },
+                vous: { fr: 'Vous pouvez', pron: 'ভু পুভে', bn: 'আপনি পারেন / আপনারা পারেন' },
+                ils: { fr: 'Ils peuvent', pron: 'ইল প্যভ', bn: 'তারা পারে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles peuvent', pron: 'এল প্যভ', bn: 'তারা পারে (মেয়ে)' }
+              },
+              reason: 'Pouvoir-এর রূপ Vouloir-এর মতো ছন্দে চলে: একবচনে “প্য”, Nous pouvons-এ “পুবোঁ” এবং Ils/Elles peuvent-এ “প্যভ”।'
+            },
+            {
+              num: 8, fr: 'Comprendre', pron: 'কঁপ্রঁদ্র', bn: 'বোঝা',
+              forms: {
+                je: { fr: 'Je comprends', pron: 'জ্য কঁপ্রঁ', bn: 'আমি বুঝি' },
+                tu: { fr: 'Tu comprends', pron: 'তু কঁপ্রঁ', bn: 'তুমি বোঝো' },
+                il: { fr: 'Il comprend', pron: 'ইল কঁপ্রঁ', bn: 'সে বোঝে (ছেলে)' },
+                elle: { fr: 'Elle comprend', pron: 'এল কঁপ্রঁ', bn: 'সে বোঝে (মেয়ে)' },
+                on_nous: { fr: 'On comprend / Nous comprenons', pron: 'অঁ কঁপ্রঁ / নু কঁপ্রনোঁ', bn: 'আমরা বুঝি' },
+                vous: { fr: 'Vous comprenez', pron: 'ভু কঁপ্রনে', bn: 'আপনি বোঝেন / আপনারা বোঝেন' },
+                ils: { fr: 'Ils comprennent', pron: 'ইল কঁপ্রেন', bn: 'তারা বোঝে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles comprennent', pron: 'এল কঁপ্রেন', bn: 'তারা বোঝে (মেয়ে)' }
+              },
+              reason: 'একবচনে শেষে d নীরব থাকায় “কঁপ্রঁ” হয়, কিন্তু Ils/Elles comprennent-এ ডাবল nn থাকায় উচ্চারণ বদলে “কঁপ্রেন” হয়।'
+            },
+            {
+              num: 9, fr: 'Venir', pron: 'ভনির', bn: 'আসা',
+              forms: {
+                je: { fr: 'Je viens', pron: 'জ্য ভিয়াঁ', bn: 'আমি আসি' },
+                tu: { fr: 'Tu viens', pron: 'তু ভিয়াঁ', bn: 'তুমি আসো' },
+                il: { fr: 'Il vient', pron: 'ইল ভিয়াঁ', bn: 'সে আসে (ছেলে)' },
+                elle: { fr: 'Elle vient', pron: 'এল ভিয়াঁ', bn: 'সে আসে (মেয়ে)' },
+                on_nous: { fr: 'On vient / Nous venons', pron: 'অঁ ভিয়াঁ / নু ভনোঁ', bn: 'আমরা আসি' },
+                vous: { fr: 'Vous venez', pron: 'ভু ভনে', bn: 'আপনি আসেন / আপনারা আসেন' },
+                ils: { fr: 'Ils viennent', pron: 'ইল ভিয়েন', bn: 'তারা আসে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles viennent', pron: 'এল ভিয়েন', bn: 'তারা আসে (মেয়ে)' }
+              },
+              reason: 'একবচনে উচ্চারণ “ভিয়াঁ”, কিন্তু Ils/Elles viennent-এ ডাবল nn যুক্ত হওয়ায় উচ্চারণ “ভিয়েন” হয়।'
+            },
+            {
+              num: 10, fr: 'Prendre', pron: 'প্রঁদ্র', bn: 'নেওয়া',
+              forms: {
+                je: { fr: 'Je prends', pron: 'জ্য প্রঁ', bn: 'আমি নিই' },
+                tu: { fr: 'Tu prends', pron: 'তু প্রঁ', bn: 'তুমি নাও' },
+                il: { fr: 'Il prend', pron: 'ইল প্রঁ', bn: 'সে নেয় (ছেলে)' },
+                elle: { fr: 'Elle prend', pron: 'এল প্রঁ', bn: 'সে নেয় (মেয়ে)' },
+                on_nous: { fr: 'On prend / Nous prenons', pron: 'অঁ প্রঁ / নু প্রনোঁ', bn: 'আমরা নিই' },
+                vous: { fr: 'Vous prenez', pron: 'ভু প্রনে', bn: 'আপনি নেন / আপনারা নেন' },
+                ils: { fr: 'Ils prennent', pron: 'ইল প্রেন', bn: 'তারা নেয় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles prennent', pron: 'এল প্রেন', bn: 'তারা নেয় (মেয়ে)' }
+              },
+              reason: 'খাবার, পানীয় বা বাস-মেট্রো-ট্রেন নেওয়া বোঝাতে Prendre বসে; একবচনে “প্রঁ” এবং বহুবচনে prennent-এ “প্রেন” হয়।'
+            },
+            {
+              num: 11, fr: 'Travailler', pron: 'ত্রাভায়ে', bn: 'কাজ করা',
+              forms: {
+                je: { fr: 'Je travaille', pron: 'জ্য ত্রাভাই', bn: 'আমি কাজ করি' },
+                tu: { fr: 'Tu travailles', pron: 'তু ত্রাভাই', bn: 'তুমি কাজ করো' },
+                il: { fr: 'Il travaille', pron: 'ইল ত্রাভাই', bn: 'সে কাজ করে (ছেলে)' },
+                elle: { fr: 'Elle travaille', pron: 'এল ত্রাভাই', bn: 'সে কাজ করে (মেয়ে)' },
+                on_nous: { fr: 'On travaille / Nous travaillons', pron: 'অঁ ত্রাভাই / নু ত্রাভায়োঁ', bn: 'আমরা কাজ করি' },
+                vous: { fr: 'Vous travaillez', pron: 'ভু ত্রাভায়ে', bn: 'আপনি কাজ করেন / আপনারা কাজ করেন' },
+                ils: { fr: 'Ils travaillent', pron: 'ইল ত্রাভাই', bn: 'তারা কাজ করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles travaillent', pron: 'এল ত্রাভাই', bn: 'তারা কাজ করে (মেয়ে)' }
+              },
+              reason: 'ডাবল ll-এর কারণে একবচন ও ils/elles-এ উচ্চারণ “ত্রাভাই”, কিন্তু Nous travaillons-এ “ত্রাভায়োঁ” হয়।'
+            },
+            {
+              num: 12, fr: 'Rester', pron: 'রেস্তে', bn: 'থাকা / অবস্থান করা',
+              forms: {
+                je: { fr: 'Je reste', pron: 'জ্য রেস্ত', bn: 'আমি থাকি' },
+                tu: { fr: 'Tu restes', pron: 'তু রেস্ত', bn: 'তুমি থাকো' },
+                il: { fr: 'Il reste', pron: 'ইল রেস্ত', bn: 'সে থাকে (ছেলে)' },
+                elle: { fr: 'Elle reste', pron: 'এল রেস্ত', bn: 'সে থাকে (মেয়ে)' },
+                on_nous: { fr: 'On reste / Nous restons', pron: 'অঁ রেস্ত / নু রেস্তোঁ', bn: 'আমরা থাকি' },
+                vous: { fr: 'Vous restez', pron: 'ভু রেস্তে', bn: 'আপনি থাকেন / আপনারা থাকেন' },
+                ils: { fr: 'Ils restent', pron: 'ইল রেস্ত', bn: 'তারা থাকে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles restent', pron: 'এল রেস্ত', bn: 'তারা থাকে (মেয়ে)' }
+              },
+              reason: 'স্থায়ী বসবাস বোঝাতে Habiter এবং ঘরে থাকা বা কিছুক্ষণ অবস্থান করা বোঝাতে Rester ব্যবহৃত হয়।'
+            },
+            {
+              num: 13, fr: 'Chercher', pron: 'শের্শে', bn: 'খোঁজা',
+              forms: {
+                je: { fr: 'Je cherche', pron: 'জ্য শের্শ', bn: 'আমি খুঁজি' },
+                tu: { fr: 'Tu cherches', pron: 'তু শের্শ', bn: 'তুমি খোঁজো' },
+                il: { fr: 'Il cherche', pron: 'ইল শের্শ', bn: 'সে খোঁজে (ছেলে)' },
+                elle: { fr: 'Elle cherche', pron: 'এল শের্শ', bn: 'সে খোঁজে (মেয়ে)' },
+                on_nous: { fr: 'On cherche / Nous cherchons', pron: 'অঁ শের্শ / নু শের্শোঁ', bn: 'আমরা খুঁজি' },
+                vous: { fr: 'Vous cherchez', pron: 'ভু শের্শে', bn: 'আপনি খোঁজেন / আপনারা খোঁজেন' },
+                ils: { fr: 'Ils cherchent', pron: 'ইল শের্শ', bn: 'তারা খোঁজে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles cherchent', pron: 'এল শের্শ', bn: 'তারা খোঁজে (মেয়ে)' }
+              },
+              reason: 'ইংরেজি look for-এর মতো আলাদা কোনো শব্দ না নিয়ে Chercher-এর পরেই সরাসরি যা খোঁজা হচ্ছে তা বসে।'
+            },
+            {
+              num: 14, fr: 'Savoir', pron: 'সাভুয়া', bn: 'জানা',
+              forms: {
+                je: { fr: 'Je sais', pron: 'জ্য সে', bn: 'আমি জানি' },
+                tu: { fr: 'Tu sais', pron: 'তু সে', bn: 'তুমি জানো' },
+                il: { fr: 'Il sait', pron: 'ইল সে', bn: 'সে জানে (ছেলে)' },
+                elle: { fr: 'Elle sait', pron: 'এল সে', bn: 'সে জানে (মেয়ে)' },
+                on_nous: { fr: 'On sait / Nous savons', pron: 'অঁ সে / নু সাভঁ', bn: 'আমরা জানি' },
+                vous: { fr: 'Vous savez', pron: 'ভু সাভে', bn: 'আপনি জানেন / আপনারা জানেন' },
+                ils: { fr: 'Ils savent', pron: 'ইল সাভ', bn: 'তারা জানে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles savent', pron: 'এল সাভ', bn: 'তারা জানে (মেয়ে)' }
+              },
+              reason: 'তথ্য বা নিয়ম জানা বোঝাতে Savoir এবং ব্যক্তি/স্থান চেনা বোঝাতে Connaître বসে।'
+            },
+            {
+              num: 15, fr: 'Dire', pron: 'দির', bn: 'বলা',
+              forms: {
+                je: { fr: 'Je dis', pron: 'জ্য দি', bn: 'আমি বলি' },
+                tu: { fr: 'Tu dis', pron: 'তু দি', bn: 'তুমি বলো' },
+                il: { fr: 'Il dit', pron: 'ইল দি', bn: 'সে বলে (ছেলে)' },
+                elle: { fr: 'Elle dit', pron: 'এল দি', bn: 'সে বলে (মেয়ে)' },
+                on_nous: { fr: 'On dit / Nous disons', pron: 'অঁ দি / নু দিজোঁ', bn: 'আমরা বলি' },
+                vous: { fr: 'Vous dites', pron: 'ভু দিত', bn: 'আপনি বলেন / আপনারা বলেন' },
+                ils: { fr: 'Ils disent', pron: 'ইল দিজ', bn: 'তারা বলে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles disent', pron: 'এল দিজ', bn: 'তারা বলে (মেয়ে)' }
+              },
+              reason: 'Vous dites-এ -tes হয় এবং Ils/Elles disent-এ s উচ্চারিত হয়ে “দিজ” শোনায়।'
+            },
+            {
+              num: 16, fr: 'Donner', pron: 'দনে', bn: 'দেওয়া',
+              forms: {
+                je: { fr: 'Je donne', pron: 'জ্য দন', bn: 'আমি দিই' },
+                tu: { fr: 'Tu donnes', pron: 'তু দন', bn: 'তুমি দাও' },
+                il: { fr: 'Il donne', pron: 'ইল দন', bn: 'সে দেয় (ছেলে)' },
+                elle: { fr: 'Elle donne', pron: 'এল দন', bn: 'সে দেয় (মেয়ে)' },
+                on_nous: { fr: 'On donne / Nous donnons', pron: 'অঁ দন / নু দনোঁ', bn: 'আমরা দিই' },
+                vous: { fr: 'Vous donnez', pron: 'ভু দনে', bn: 'আপনি দেন / আপনারা দেন' },
+                ils: { fr: 'Ils donnent', pron: 'ইল দন', bn: 'তারা দেয় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles donnent', pron: 'এল দন', bn: 'তারা দেয় (মেয়ে)' }
+              },
+              reason: 'নিয়মিত -er ভার্ব হওয়ায় Je, Tu, Il, Elle, Ils, Elles-এর উচ্চারণ একইভাবে “দন” হয়।'
+            },
+            {
+              num: 17, fr: 'Attendre', pron: 'আতঁদ্র', bn: 'অপেক্ষা করা',
+              forms: {
+                je: { fr: "J'attends", pron: 'জাতঁ', bn: 'আমি অপেক্ষা করি' },
+                tu: { fr: 'Tu attends', pron: 'তু আতঁ', bn: 'তুমি অপেক্ষা করো' },
+                il: { fr: 'Il attend', pron: 'ইল আতঁ', bn: 'সে অপেক্ষা করে (ছেলে)' },
+                elle: { fr: 'Elle attend', pron: 'এল আতঁ', bn: 'সে অপেক্ষা করে (মেয়ে)' },
+                on_nous: { fr: 'On attend / Nous attendons', pron: 'অঁ আতঁ / নু জাতঁদোঁ', bn: 'আমরা অপেক্ষা করি' },
+                vous: { fr: 'Vous attendez', pron: 'ভু জাতঁদে', bn: 'আপনি অপেক্ষা করেন / আপনারা অপেক্ষা করেন' },
+                ils: { fr: 'Ils attendent', pron: 'ইল জাতঁদ', bn: 'তারা অপেক্ষা করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles attendent', pron: 'এল জাতঁদ', bn: 'তারা অপেক্ষা করে (মেয়ে)' }
+              },
+              reason: 'স্বরবর্ণের নিয়মে Je + attends মিলে J’attends (জাতঁ) হয়; বহুবচনে শেষে d নীরব থাকায় “জাতঁদ” হয়।'
+            },
+            {
+              num: 18, fr: 'Appeler', pron: 'আপ্লে', bn: 'ডাকা বা ফোন করা',
+              forms: {
+                je: { fr: "J'appelle", pron: 'জাপেল', bn: 'আমি ডাকি / ফোন করি' },
+                tu: { fr: 'Tu appelles', pron: 'তু আপেল', bn: 'তুমি ডাকো / ফোন করো' },
+                il: { fr: 'Il appelle', pron: 'ইল আপেল', bn: 'সে ডাকে / ফোন করে (ছেলে)' },
+                elle: { fr: 'Elle appelle', pron: 'এল আপেল', bn: 'সে ডাকে / ফোন করে (মেয়ে)' },
+                on_nous: { fr: 'On appelle / Nous appelons', pron: 'অঁ আপেল / নু জাপ্লোঁ', bn: 'আমরা ডাকি / ফোন করি' },
+                vous: { fr: 'Vous appelez', pron: 'ভু জাপ্লে', bn: 'আপনি ডাকেন / আপনারা ডাকেন' },
+                ils: { fr: 'Ils appellent', pron: 'ইল জাপেল', bn: 'তারা ডাকে / ফোন করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles appellent', pron: 'এল জাপেল', bn: 'তারা ডাকে / ফোন করে (মেয়ে)' }
+              },
+              reason: 'ডাবল ll থাকলে উচ্চারণ “আপেল”, কিন্তু Nous appelons ও Vous appelez-তে একটি l থাকায় “জাপ্লোঁ / জাপ্লে” হয়।'
+            },
+            {
+              num: 19, fr: 'Entendre', pron: 'অঁতঁদ্র', bn: 'শোনা',
+              forms: {
+                je: { fr: "J'entends", pron: 'জঁতঁ', bn: 'আমি শুনি' },
+                tu: { fr: 'Tu entends', pron: 'তু অঁতঁ', bn: 'তুমি শোনো' },
+                il: { fr: 'Il entend', pron: 'ইল অঁতঁ', bn: 'সে শোনে (ছেলে)' },
+                elle: { fr: 'Elle entend', pron: 'এল অঁতঁ', bn: 'সে শোনে (মেয়ে)' },
+                on_nous: { fr: 'On entend / Nous entendons', pron: 'অঁ অঁতঁ / নু জঁতঁদোঁ', bn: 'আমরা শুনি' },
+                vous: { fr: 'Vous entendez', pron: 'ভু জঁতঁদে', bn: 'আপনি শোনেন / আপনারা শোনেন' },
+                ils: { fr: 'Ils entendent', pron: 'ইল জঁতঁদ', bn: 'তারা শোনে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles entendent', pron: 'এল জঁতঁদ', bn: 'তারা শোনে (মেয়ে)' }
+              },
+              reason: 'দৈনন্দিন কথায় কানে শোনা বা কথা শোনা বোঝাতে Entendre ব্যবহৃত হয়; একবচনে “অঁতঁ” এবং বহুবচনে “জঁতঁদ” হয়।'
+            }
+          ],
+          reasons: [
+            'অধ্যায় ১-এর ৩টি উচ্চারণের নিয়ম (শেষ ব্যঞ্জনবর্ণ নীরব, নাকের সুর, স্বরবর্ণের আগে অ্যাপোস্ট্রফি) থেকেই ভার্বগুলোর উচ্চারণগত ভিন্নতা তৈরি হয়।',
+            'Aller, Faire, Avoir, Être, Vouloir, Pouvoir, Savoir, Dire-এর মতো ভার্বগুলো অনিয়মিত হওয়ায় এদের রূপ আলাদা করে অনুশীলন করা জরুরি।'
+          ],
+          checklist: [
+            '১ থেকে ১৯ নম্বর পর্যন্ত সব ভার্বের রূপ ও উচ্চারণ অনুশীলন করেছি।',
+            'নিয়মিত ও অনিয়মিত ভার্বের উচ্চারণ বদলের কারণগুলো বুঝেছি।'
+          ]
+        },
+        {
+          id: 'ch4',
+          num: 4,
+          shortLabel: 'অধ্যায় ৪: নাম্বার',
+          title: 'অধ্যায় ৪: নাম্বার (০ থেকে ২০ এবং ৩০ থেকে ১০০)',
+          intro: 'দাম, সময়, বয়স ও সংখ্যা বলতে ফরাসি নাম্বারগুলো অত্যন্ত প্রয়োজনীয়। যেকোনো সংখ্যায় ক্লিক করে উচ্চারণ শোনো।',
+          numbers: [
+            { num: '0', fr: 'Zéro', pron: 'জেরো', bn: 'শূন্য' },
+            { num: '1', fr: 'Un', pron: 'আঁ', bn: 'এক' },
+            { num: '2', fr: 'Deux', pron: 'দ্য', bn: 'দুই' },
+            { num: '3', fr: 'Trois', pron: 'ত্রোয়া', bn: 'তিন' },
+            { num: '4', fr: 'Quatre', pron: 'কাত্র', bn: 'চার' },
+            { num: '5', fr: 'Cinq', pron: 'স্যাঁক', bn: 'পাঁচ' },
+            { num: '6', fr: 'Six', pron: 'সিস', bn: 'ছয়' },
+            { num: '7', fr: 'Sept', pron: 'সেত', bn: 'সাত' },
+            { num: '8', fr: 'Huit', pron: 'উইত', bn: 'আট' },
+            { num: '9', fr: 'Neuf', pron: 'নফ', bn: 'নয়' },
+            { num: '10', fr: 'Dix', pron: 'দিস', bn: 'দশ' },
+            { num: '11', fr: 'Onze', pron: 'অঁজ', bn: 'এগারো' },
+            { num: '12', fr: 'Douze', pron: 'দুজ', bn: 'বারো' },
+            { num: '13', fr: 'Treize', pron: 'ত্রেজ', bn: 'তেরো' },
+            { num: '14', fr: 'Quatorze', pron: 'কাতর্জ', bn: 'চৌদ্দ' },
+            { num: '15', fr: 'Quinze', pron: 'ক্যাঁজ', bn: 'পনেরো' },
+            { num: '16', fr: 'Seize', pron: 'সেজ', bn: 'ষোলো' },
+            { num: '17', fr: 'Dix-sept', pron: 'দিস-সেত', bn: 'সতেরো' },
+            { num: '18', fr: 'Dix-huit', pron: 'দিজ-উইত', bn: 'আঠারো' },
+            { num: '19', fr: 'Dix-neuf', pron: 'দিজ-নফ', bn: 'উনিশ' },
+            { num: '20', fr: 'Vingt', pron: 'ভাঁ', bn: 'বিশ' },
+            { num: '30', fr: 'Trente', pron: 'ত্রঁত', bn: 'ত্রিশ' },
+            { num: '40', fr: 'Quarante', pron: 'কারঁত', bn: 'চল্লিশ' },
+            { num: '50', fr: 'Cinquante', pron: 'স্যাঁকঁত', bn: 'পঞ্চাশ' },
+            { num: '60', fr: 'Soixante', pron: 'সোয়াসঁত', bn: 'ষাট' },
+            { num: '70', fr: 'Soixante-dix', pron: 'সোয়াসঁত-দিস', bn: 'সত্তর' },
+            { num: '80', fr: 'Quatre-vingts', pron: 'কাত্র-ভাঁ', bn: 'আশি' },
+            { num: '90', fr: 'Quatre-vingt-dix', pron: 'কাত্র-ভাঁ-দিস', bn: 'নব্বই' },
+            { num: '100', fr: 'Cent', pron: 'সঁ', bn: 'একশ' }
+          ],
+          reasons: [
+            '৭০, ৮০ ও ৯০-এর গঠন: ফরাসিতে ৭০ হলো ৬০ + ১০ (Soixante-dix), ৮০ হলো ৪ × ২০ (Quatre-vingts) এবং ৯০ হলো ৪ × ২০ + ১০ (Quatre-vingt-dix)।',
+            'Six (৬) ও Dix (১০)-এর উচ্চারণ: একা থাকলে বা বাক্যের শেষে থাকলে “সিস” ও “দিস”, কিন্তু ব্যঞ্জনবর্ণের আগে “সি” ও “দি” এবং স্বরবর্ণের আগে “সিজ” ও “দিজ” উচ্চারিত হয়।'
+          ],
+          checklist: [
+            '০ থেকে ২০ এবং ৩০ থেকে ১০০ পর্যন্ত সংখ্যাগুলো জোরে বলে অনুশীলন করেছি।',
+            '৭০, ৮০, ৯০-এর গাণিতিক গঠন এবং six/dix-এর উচ্চারণ পার্থক্য বুঝেছি।'
+          ]
+        },
+        {
+          id: 'ch5',
+          num: 5,
+          shortLabel: 'অধ্যায় ৫: শব্দার্থ',
+          title: 'অধ্যায় ৫: দরকারি শব্দার্থ (অভিবাদন, সময়, প্রশ্ন, দিন, জায়গা, খাবার ও অনুভূতি)',
+          intro: 'দৈনন্দিন জীবনে সবচেয়ে বেশি ব্যবহৃত ফরাসি শব্দ ও অভিবাদন নিচে সাজানো হলো।',
+          vocab: [
+            { fr: 'Bonjour', pron: 'বঁজুর', bn: 'নমস্কার / শুভ সকাল' },
+            { fr: 'Bonsoir', pron: 'বঁসোয়ার', bn: 'শুভ সন্ধ্যা' },
+            { fr: 'Salut', pron: 'সালু', bn: 'হাই / হ্যালো (বন্ধু/পরিচিত)' },
+            { fr: 'Merci', pron: 'মের্সি', bn: 'ধন্যবাদ' },
+            { fr: "S'il vous plaît", pron: 'সিল ভু প্লে', bn: 'দয়া করে (সম্মানসূচক)' },
+            { fr: "S'il te plaît", pron: 'সিল ত্য প্লে', bn: 'দয়া করে (পরিচিত/বন্ধু)' },
+            { fr: 'Oui / Non', pron: 'উই / নঁ', bn: 'হ্যাঁ / না' },
+            { fr: "Aujourd'hui", pron: 'ওজুরদুই', bn: 'আজ' },
+            { fr: 'Demain', pron: 'দ্যমঁ', bn: 'আগামীকাল' },
+            { fr: 'Hier', pron: 'ইয়ের', bn: 'গতকাল' },
+            { fr: 'Maintenant', pron: 'মঁতনঁ', bn: 'এখন' },
+            { fr: 'Ici / Là-bas', pron: 'ইসি / লা-বা', bn: 'এখানে / ওখানে' },
+            { fr: 'Quoi ?', pron: 'কোয়া?', bn: 'কী?' },
+            { fr: 'Où ?', pron: 'উ?', bn: 'কোথায়?' },
+            { fr: 'Quand ?', pron: 'কঁ?', bn: 'কখন?' },
+            { fr: 'Comment ?', pron: 'কঁমঁ?', bn: 'কীভাবে বা কেমন?' },
+            { fr: 'Pourquoi ?', pron: 'পুরকোয়া?', bn: 'কেন?' },
+            { fr: 'Combien ?', pron: 'কঁবিয়াঁ?', bn: 'কত?' },
+            { fr: 'Lundi', pron: 'লাঁদি', bn: 'সোমবার' },
+            { fr: 'Mardi', pron: 'মার্দি', bn: 'মঙ্গলবার' },
+            { fr: 'Mercredi', pron: 'মের্ক্রদি', bn: 'বুধবার' },
+            { fr: 'Jeudi', pron: 'জ্যদি', bn: 'বৃহস্পতিবার' },
+            { fr: 'Vendredi', pron: 'ভঁদ্রদি', bn: 'শুক্রবার' },
+            { fr: 'Samedi', pron: 'সামদি', bn: 'শনিবার' },
+            { fr: 'Dimanche', pron: 'দিমঁশ', bn: 'রবিবার' },
+            { fr: 'Le travail / Le bureau', pron: 'ল্য ত্রাভাই / ল্য ব্যুরো', bn: 'কাজ / অফিস' },
+            { fr: 'La maison / L’appartement', pron: 'লা মেজঁ / লাপার্ত্যমঁ', bn: 'বাড়ি বা বাসা / ফ্ল্যাট' },
+            { fr: 'La chambre', pron: 'লা শঁব্র', bn: 'ঘর' },
+            { fr: 'La gare / Le métro', pron: 'লা গার / ল্য মেত্রো', bn: 'স্টেশন / মেট্রো' },
+            { fr: 'La pharmacie / Le médecin', pron: 'লা ফার্মাসি / ল্য মেদসাঁ', bn: 'ফার্মেসি / ডাক্তার' },
+            { fr: "L'eau / Le café", pron: 'লো / ল্য কাফে', bn: 'পানি / কফি' },
+            { fr: 'Le pain / Le riz', pron: 'ল্য পাঁ / ল্য রি', bn: 'রুটি / ভাত বা চাল' },
+            { fr: 'La nourriture', pron: 'লা নুরিতুর', bn: 'খাবার' },
+            { fr: 'Malade / Fatigué(e)', pron: 'মালাদ / ফাতিগে', bn: 'অসুস্থ / ক্লান্ত' },
+            { fr: 'Trop cher / Pas cher', pron: 'ত্রো শের / পা শের', bn: 'খুব দামি / সস্তা' }
+          ],
+          reasons: [
+            'সপ্তাহের দিনের নামের আগে le বসালে “প্রতি...” অর্থ হয় (যেমন: le lundi = প্রতি সোমবার), এবং দিনের নামগুলো পুংলিঙ্গ হয়।',
+            'অসুস্থ বা ক্লান্ত বোঝাতে বিশেষণের শেষে মেয়েদের ক্ষেত্রে বানানে e যুক্ত হতে পারে, আর Trop (ত্রো) মানে “অতিরিক্ত/খুব” এবং Pas cher (পা শের) মানে “সস্তা/দামি নয়”।'
+          ],
+          checklist: [
+            'অভিবাদন, সময়, প্রশ্নবোধক শব্দ, বার, স্থান, খাবার ও অনুভূতির শব্দগুলো পড়েছি।',
+            'প্রতিদিনের ব্যবহারের অন্তত ১৫টি শব্দ দিয়ে ছোট ধারণা তৈরি করেছি।'
+          ]
+        },
+        {
+          id: 'ch6',
+          num: 6,
+          shortLabel: 'অধ্যায় ৬: সেন্টেন্স',
+          title: 'অধ্যায় ৬: দৈনন্দিন কথা বলার তৈরি সেন্টেন্স',
+          intro: 'অফিস, যাতায়াত, কেনাকাটা ও সাহায্য চাওয়ার জন্য সরাসরি ব্যবহারযোগ্য ফরাসি বাক্যগুলো নিচে দেওয়া হলো।',
+          sentences: [
+            { fr: 'Je vais au travail.', pron: 'জ্য ভে ও ত্রাভাই।', bn: 'আমি কাজে যাই।' },
+            { fr: 'Tu vas où ?', pron: 'তু ভা উ?', bn: 'তুমি কোথায় যাচ্ছো?' },
+            { fr: 'Il va à la maison.', pron: 'ইল ভা আ লা মেজঁ।', bn: 'সে বাসায় যায়।' },
+            { fr: 'Je fais mon travail.', pron: 'জ্য ফে মঁ ত্রাভাই।', bn: 'আমি আমার কাজ করি।' },
+            { fr: 'On fait ça maintenant.', pron: 'অঁ ফে সা মঁতনঁ।', bn: 'আমরা এটা এখন করি।' },
+            { fr: "J'ai du temps.", pron: 'জে দু তঁ।', bn: 'আমার সময় আছে।' },
+            { fr: "J'ai un problème.", pron: 'জে আঁ প্রব্লেম।', bn: 'আমার একটি সমস্যা আছে।' },
+            { fr: "J'ai besoin d'aide.", pron: 'জে বজুয়াঁ দেদ।', bn: 'আমার সাহায্য দরকার।' },
+            { fr: 'Je suis ici.', pron: 'জ্য সুই ইসি।', bn: 'আমি এখানে আছি।' },
+            { fr: 'Je suis fatigué.', pron: 'জ্য সুই ফাতিগে।', bn: 'আমি ক্লান্ত।' },
+            { fr: 'Je parle un peu français.', pron: 'জ্য পার্ল আঁ প্য ফ্রঁসে।', bn: 'আমি একটু ফরাসি বলি।' },
+            { fr: 'Je ne comprends pas.', pron: 'জ্য ন কঁপ্রঁ পা।', bn: 'আমি বুঝি না।' },
+            { fr: "Pouvez-vous répéter, s'il vous plaît ?", pron: 'পুভে-ভু রেপেতে, সিল ভু প্লে?', bn: 'দয়া করে কি আবার বলবেন?' },
+            { fr: "Parlez lentement, s'il vous plaît.", pron: 'পার্লে লঁতমঁ, সিল ভু প্লে।', bn: 'দয়া করে ধীরে কথা বলুন।' },
+            { fr: 'Pouvez-vous écrire ça ?', pron: 'পুভে-ভু এক্রির সা?', bn: 'আপনি কি এটা লিখে দিতে পারেন?' },
+            { fr: 'Ça fait combien ?', pron: 'সা ফে কঁবিয়াঁ?', bn: 'কত হলো?' },
+            { fr: 'Je prends le métro.', pron: 'জ্য প্রঁ ল্য মেত্রো।', bn: 'আমি মেট্রো নিই।' },
+            { fr: 'Je cherche du travail.', pron: 'জ্য শের্শ দু ত্রাভাই।', bn: 'আমি কাজ খুঁজছি।' }
+          ],
+          reasons: [
+            'au travail (ও ত্রাভাই): à এবং le একসাথে উচ্চারণ সহজ করতে সংকুচিত হয়ে au হয়।',
+            'J’ai besoin d’aide (জে বজুয়াঁ দেদ): ফরাসিতে “আমার সাহায্য দরকার” বোঝাতে “আমার সাহায্যের প্রয়োজন আছে” কাঠামো ব্যবহৃত হয়।',
+            'Je ne comprends pas: না-বোধক বাক্যে ভার্বের আগে ne ও পরে pas বসে; কথ্য ভাষায় অনেক সময় ne বাদ দিয়ে Je comprends pas বলা হয়।'
+          ],
+          checklist: [
+            '১৮টি দৈনন্দিন বাক্য উচ্চারণসহ পড়েছি এবং অর্থ বুঝেছি।',
+            'কথা না বুঝলে ধীরে বলতে বা লিখে দিতে বলার বাক্যগুলো মুখস্থ করেছি।'
+          ]
+        },
+        {
+          id: 'ch7',
+          num: 7,
+          shortLabel: 'অধ্যায় ৭: কথোপকথন',
+          title: 'অধ্যায় ৭: প্যারাগ্রাফ ও বাস্তব কথোপকথন',
+          intro: 'নিজের পরিচয়, দৈনন্দিন রুটিন, পরিচিতি, ক্যাফে/দোকানে অর্ডার ও কাজের সময়সূচি নিয়ে প্যারাগ্রাফ ও সংলাপ।',
+          dialogues: [
+            {
+              title: '১. নিজের পরিচয় ও দৈনন্দিন রুটিন (প্যারাগ্রাফ)',
+              lines: [
+                { speaker: 'প্যারাগ্রাফ', fr: "Bonjour. Je m'appelle Tariq. Je suis ici pour le travail. Je vais au bureau le matin et je prends le métro. Je parle un peu français, mais je comprends de plus en plus.", pron: 'বঁজুর। জ্য মাপেল তারিক। জ্য সুই ইসি পুর ল্য ত্রাভাই। জ্য ভে ও ব্যুরো ল্য মাতাঁ এ জ্য প্রঁ ল্য মেত্রো। জ্য পার্ল আঁ প্য ফ্রঁসে, মে জ্য কঁপ্রঁ দ্য প্লু জঁ প্লু।', bn: 'নমস্কার। আমার নাম তারিক। আমি কাজের জন্য এখানে আছি। আমি সকালে অফিসে যাই এবং মেট্রো নিই। আমি একটু ফরাসি বলি, কিন্তু দিন দিন আরও বেশি বুঝি।' }
+              ],
+              reason: 'de plus en plus (দ্য প্লু জঁ প্লু) মানে “ক্রমশ আরও বেশি”; স্বরবর্ণের আগে plus-এর s “জ্” উচ্চারিত হয়।'
+            },
+            {
+              title: '২. দেখা ও সাধারণ কথাবার্তা (সংলাপ)',
+              lines: [
+                { speaker: 'ক', fr: 'Bonjour ! Comment ça va ?', pron: 'বঁজুর! কঁমঁ সা ভা?', bn: 'নমস্কার! কেমন আছেন?' },
+                { speaker: 'খ', fr: 'Bonjour ! Ça va bien, merci. Et vous ?', pron: 'বঁজুর! সা ভা বিয়াঁ, মের্সি। এ ভু?', bn: 'নমস্কার! ভালো আছি, ধন্যবাদ। আর আপনি?' },
+                { speaker: 'ক', fr: 'Ça va aussi. Vous travaillez ici ?', pron: 'সা ভা ওসি। ভু ত্রাভায়ে ইসি?', bn: 'আমারও ভালো। আপনি কি এখানে কাজ করেন?' },
+                { speaker: 'খ', fr: 'Oui, je travaille au bureau.', pron: 'উই, জ্য ত্রাভাই ও ব্যুরো।', bn: 'হ্যাঁ, আমি অফিসে কাজ করি।' }
+              ],
+              reason: 'প্রশ্নবোধক শব্দ না থাকলেও কণ্ঠস্বরের প্রশ্নসূচক ভঙ্গিতে “Vous travaillez ici ?” বলে সরাসরি প্রশ্ন করা যায়।'
+            },
+            {
+              title: '৩. ক্যাফে বা দোকানে অর্ডার ও দাম (সংলাপ)',
+              lines: [
+                { speaker: 'ক্রেতা', fr: "Bonjour. Je voudrais un café et de l'eau, s'il vous plaît.", pron: 'বঁজুর। জ্য ভুদ্রে আঁ কাফে এ দ্য লো, সিল ভু প্লে।', bn: 'নমস্কার। আমি একটি কফি আর পানি চাইব, দয়া করে।' },
+                { speaker: 'বিক্রেতা', fr: "Oui, bien sûr. C'est tout ?", pron: 'উই, বিয়াঁ সুর। সে তু?', bn: 'হ্যাঁ, অবশ্যই। আর কিছু লাগবে?' },
+                { speaker: 'ক্রেতা', fr: 'Oui, ça fait combien ?', pron: 'উই, সা ফে কঁবিয়াঁ?', bn: 'হ্যাঁ, কত হলো?' },
+                { speaker: 'বিক্রেতা', fr: 'Ça fait six euros.', pron: 'সা ফে সি জ্যরো।', bn: 'ছয় ইউরো হলো।' }
+              ],
+              reason: '“je voudrais” ভদ্রভাবে চাওয়ার রূপ, এবং euros স্বরবর্ণ দিয়ে শুরু হওয়ায় six-এর উচ্চারণ “সি জ্যরো” হয়।'
+            },
+            {
+              title: '৪. কর্মক্ষেত্র ও কাজের সময়সূচি (সংলাপ)',
+              lines: [
+                { speaker: 'সহকর্মী', fr: 'Tu commences à quelle heure aujourd’hui ?', pron: 'তু কঁমঁস আ কেল অর ওজুরদুই?', bn: 'আজ তুমি কয়টায় শুরু করছো?' },
+                { speaker: 'আপনি', fr: 'Je commence à neuf heures et je reste jusqu’à dix-sept heures.', pron: 'জ্য কঁমঁস আ নফ অর এ জ্য রেস্ত জঁুস্কা দিস-সেত অর।', bn: 'আমি নয়টায় শুরু করি এবং বিকেল পাঁচটা পর্যন্ত থাকি।' },
+                { speaker: 'সহকর্মী', fr: 'D’accord, on fait la pause à midi ?', pron: 'দাকর, অঁ ফে লা পোজ আ midi?', bn: 'ঠিক আছে, আমরা কি দুপুর বারোটায় বিরতি নেব?' },
+                { speaker: 'আপনি', fr: 'Oui, très bien !', pron: 'উই, ত্রে বিয়াঁ!', bn: 'হ্যাঁ, খুব ভালো!' }
+              ],
+              reason: 'jusqu’à (জঁুস্কা) মানে “...পর্যন্ত” এবং midi (মিদি) মানে “দুপুর ১২টা”।'
+            }
+          ],
+          reasons: [
+            'সংলাপে ভদ্রতা ও স্বাভাবিকতা রাখতে s’il vous plaît, je voudrais, ça fait combien এবং d’accord-এর মতো অভিব্যক্তি ব্যবহৃত হয়।'
+          ],
+          checklist: [
+            'নিজের পরিচয় ও দৈনন্দিন রুটিনের প্যারাগ্রাফটি স্পষ্টভাবে পড়েছি।',
+            'দেখা, ক্যাফে/দোকান এবং কাজের সময়সূচির সংলাপগুলো অনুশীলন করেছি।'
+          ]
+        },
+        {
+          id: 'ch8',
+          num: 8,
+          shortLabel: 'অধ্যায় ৮: কানেক্টর ও মালিকানা',
+          title: 'অধ্যায় ৮: কানেক্টর (সংযোগ শব্দ) ও পজেসিভ (মালিকানা)',
+          intro: 'দুটি কথা যুক্ত করতে সংযোগ শব্দ এবং নিজের/অন্যের মালিকানা বোঝাতে পজেসিভ শব্দগুলো নিচে দেওয়া হলো।',
+          vocab: [
+            { fr: 'Et', pron: 'এ', bn: 'এবং বা ও' },
+            { fr: 'Mais', pron: 'মে', bn: 'কিন্তু' },
+            { fr: 'Parce que', pron: 'পার্স ক্য', bn: 'কারণ' },
+            { fr: 'Alors', pron: 'আলর', bn: 'তাহলে বা তাই' },
+            { fr: 'Quand', pron: 'কঁ', bn: 'যখন' },
+            { fr: 'Si', pron: 'সি', bn: 'যদি' },
+            { fr: 'Ou', pron: 'উ', bn: 'অথবা বা নাকি' },
+            { fr: 'Aussi', pron: 'ওসি', bn: 'ও বা এছাড়াও' },
+            { fr: 'Puis', pron: 'পুই', bn: 'তারপর বা এরপর' },
+            { fr: 'Toujours', pron: 'তুজুর', bn: 'সবসময় বা এখনও' },
+            { fr: 'Souvent', pron: 'সুভঁ', bn: 'প্রায়ই' },
+            { fr: 'Parfois', pron: 'পারফোয়া', bn: 'মাঝে মাঝে' },
+            { fr: 'Jamais', pron: 'জামে', bn: 'কখনোই না' },
+            { fr: 'mon / ma / mes', pron: 'মঁ / মা / মে', bn: 'আমার (পুংলিঙ্গ / স্ত্রীলিঙ্গ / বহুবচন)' },
+            { fr: 'ton / ta / tes', pron: 'তঁ / তা / তে', bn: 'তোমার (পুংলিঙ্গ / স্ত্রীলিঙ্গ / বহুবচন)' },
+            { fr: 'son / sa / ses', pron: 'সঁ / সা / সে', bn: 'তার (পুংলিঙ্গ / স্ত্রীলিঙ্গ / বহুবচন)' },
+            { fr: 'notre / nos', pron: 'নোত্র / নো', bn: 'আমাদের (একবচন / বহুবচন)' },
+            { fr: 'votre / vos', pron: 'ভোত্র / ভো', bn: 'আপনার বা আপনাদের (একবচন / বহুবচন)' },
+            { fr: 'leur / leurs', pron: 'লর / লর', bn: 'তাদের (একবচন / বহুবচন)' }
+          ],
+          reasons: [
+            'son / sa / ses নির্ভর করে যে ব্যক্তি বা বস্তুর কথা বলা হচ্ছে সেটি পুংলিঙ্গ না স্ত্রীলিঙ্গ তার ওপর—বক্তা ছেলে না মেয়ে তার ওপর নয়।',
+            'Parce que-এর পরে স্বরবর্ণ এলে e বাদ পড়ে parce qu’il বা parce qu’on হয়; আর jamais-এর সাথে সাধারণত ne যুক্ত হয়ে “কখনোই না” অর্থ দেয়।'
+          ],
+          checklist: [
+            'et, mais, parce que, alors, quand, si, ou, aussi, puis, toujours, souvent, parfois, jamais-এর অর্থ বুঝেছি।',
+            'mon/ma/mes থেকে leur/leurs পর্যন্ত মালিকানা শব্দগুলোর ব্যবহার অনুশীলন করেছি।'
+          ]
+        },
+        {
+          id: 'ch9',
+          num: 9,
+          shortLabel: 'অধ্যায় ৯: অতিরিক্ত ৬ ভার্ব',
+          title: 'অধ্যায় ৯: দীর্ঘ কথা বলার অতিরিক্ত ৬টি ভার্ব',
+          intro: 'মতামত, বিশ্বাস, পছন্দ, রওনা দেওয়া, পৌঁছানো ও কেনা বোঝাতে অতিরিক্ত ৬টি ভার্বের সম্পূর্ণ রূপ নিচে দেওয়া হলো।',
+          verbs: [
+            {
+              num: 20, fr: 'Penser', pron: 'পঁসে', bn: 'ভাবা / মনে করা',
+              forms: {
+                je: { fr: 'Je pense', pron: 'জ্য পঁস', bn: 'আমি ভাবি / মনে করি' },
+                tu: { fr: 'Tu penses', pron: 'তু পঁস', bn: 'তুমি ভাবো' },
+                il: { fr: 'Il pense', pron: 'ইল পঁস', bn: 'সে ভাবে (ছেলে)' },
+                elle: { fr: 'Elle pense', pron: 'এল পঁস', bn: 'সে ভাবে (মেয়ে)' },
+                on_nous: { fr: 'On pense / Nous pensons', pron: 'অঁ পঁস / নু পঁসোঁ', bn: 'আমরা ভাবি' },
+                vous: { fr: 'Vous pensez', pron: 'ভু পঁসে', bn: 'আপনি ভাবেন / আপনারা ভাবেন' },
+                ils: { fr: 'Ils pensent', pron: 'ইল পঁস', bn: 'তারা ভাবে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles pensent', pron: 'এল পঁস', bn: 'তারা ভাবে (মেয়ে)' }
+              },
+              reason: 'নিজের মতামত গুছিয়ে বলতে “Je pense que...” (আমি মনে করি যে...) অত্যন্ত কার্যকর।'
+            },
+            {
+              num: 21, fr: 'Croire', pron: 'ক্রোয়ার', bn: 'বিশ্বাস করা / মনে হওয়া',
+              forms: {
+                je: { fr: 'Je crois', pron: 'জ্য ক্রোয়া', bn: 'আমি বিশ্বাস করি / আমার মনে হয়' },
+                tu: { fr: 'Tu crois', pron: 'তু ক্রোয়া', bn: 'তুমি বিশ্বাস করো' },
+                il: { fr: 'Il croit', pron: 'ইল ক্রোয়া', bn: 'সে বিশ্বাস করে (ছেলে)' },
+                elle: { fr: 'Elle croit', pron: 'এল ক্রোয়া', bn: 'সে বিশ্বাস করে (মেয়ে)' },
+                on_nous: { fr: 'On croit / Nous croyons', pron: 'অঁ ক্রোয়া / নু ক্রোয়াইয়োঁ', bn: 'আমরা বিশ্বাস করি' },
+                vous: { fr: 'Vous croyez', pron: 'ভু ক্রোয়াইয়ে', bn: 'আপনি বিশ্বাস করেন / আপনারা বিশ্বাস করেন' },
+                ils: { fr: 'Ils croient', pron: 'ইল ক্রোয়া', bn: 'তারা বিশ্বাস করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles croient', pron: 'এল ক্রোয়া', bn: 'তারা বিশ্বাস করে (মেয়ে)' }
+              },
+              reason: 'একবচনে উচ্চারণ “ক্রোয়া”, কিন্তু Nous croyons ও Vous croyez-তে y থাকায় “ক্রোয়াইয়োঁ / ক্রোয়াইয়ে” হয়।'
+            },
+            {
+              num: 22, fr: 'Aimer', pron: 'এমে', bn: 'পছন্দ করা / ভালোবাসা',
+              forms: {
+                je: { fr: "J'aime", pron: 'জেম', bn: 'আমি পছন্দ করি' },
+                tu: { fr: 'Tu aimes', pron: 'তু এম', bn: 'তুমি পছন্দ করো' },
+                il: { fr: 'Il aime', pron: 'ইল এম', bn: 'সে পছন্দ করে (ছেলে)' },
+                elle: { fr: 'Elle aime', pron: 'এল এম', bn: 'সে পছন্দ করে (মেয়ে)' },
+                on_nous: { fr: 'On aime / Nous aimons', pron: 'অঁ নেম / নু জেমঁ', bn: 'আমরা পছন্দ করি' },
+                vous: { fr: 'Vous aimez', pron: 'ভু জেমে', bn: 'আপনি পছন্দ করেন / আপনারা পছন্দ করেন' },
+                ils: { fr: 'Ils aiment', pron: 'ইল জেম', bn: 'তারা পছন্দ করে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles aiment', pron: 'এল জেম', bn: 'তারা পছন্দ করে (মেয়ে)' }
+              },
+              reason: 'Aimer + ক্রিয়া বসালে কোনো কাজ করতে “পছন্দ করা” বোঝায়; আর On aime / Nous aimons-এ স্বরবর্ণের আগে “জ্” উচ্চারণ যুক্ত হয়।'
+            },
+            {
+              num: 23, fr: 'Partir', pron: 'পার্তির', bn: 'রওনা দেওয়া / চলে যাওয়া',
+              forms: {
+                je: { fr: 'Je pars', pron: 'জ্য পার', bn: 'আমি রওনা দিই' },
+                tu: { fr: 'Tu pars', pron: 'তু পার', bn: 'তুমি রওনা দাও' },
+                il: { fr: 'Il part', pron: 'ইল পার', bn: 'সে রওনা দেয় (ছেলে)' },
+                elle: { fr: 'Elle part', pron: 'এল পার', bn: 'সে রওনা দেয় (মেয়ে)' },
+                on_nous: { fr: 'On part / Nous partons', pron: 'অঁ পার / নু পার্তোঁ', bn: 'আমরা রওনা দিই' },
+                vous: { fr: 'Vous partez', pron: 'ভু পার্তে', bn: 'আপনি রওনা দেন / আপনারা রওনা দেন' },
+                ils: { fr: 'Ils partent', pron: 'ইল পার্ত', bn: 'তারা রওনা দেয় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles partent', pron: 'এল পার্ত', bn: 'তারা রওনা দেয় (মেয়ে)' }
+              },
+              reason: 'Aller মানে “যাওয়া” আর Partir মানে “কোনো স্থান থেকে রওনা দেওয়া বা বের হওয়া”।'
+            },
+            {
+              num: 24, fr: 'Arriver', pron: 'আরিভে', bn: 'পৌঁছানো বা আসা',
+              forms: {
+                je: { fr: "J'arrive", pron: 'জারিভ', bn: 'আমি পৌঁছাই / আসি' },
+                tu: { fr: 'Tu arrives', pron: 'তু আরিভ', bn: 'তুমি পৌঁছোও' },
+                il: { fr: 'Il arrive', pron: 'ইল আরিভ', bn: 'সে পৌঁছায় (ছেলে)' },
+                elle: { fr: 'Elle arrive', pron: 'এল আরিভ', bn: 'সে পৌঁছায় (মেয়ে)' },
+                on_nous: { fr: 'On arrive / Nous arrivons', pron: 'অঁ নারিভ / নু জারিভোঁ', bn: 'আমরা পৌঁছাই' },
+                vous: { fr: 'Vous arrivez', pron: 'ভু জারিভে', bn: 'আপনি পৌঁছান / আপনারা পৌঁছান' },
+                ils: { fr: 'Ils arrivent', pron: 'ইল আরিভ', bn: 'তারা পৌঁছায় (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles arrivent', pron: 'এল আরিভ', bn: 'তারা পৌঁছায় (মেয়ে)' }
+              },
+              reason: 'গন্তব্যে পৌঁছানো বোঝাতে Arriver à (আরিভে আ) ব্যবহৃত হয়; স্বরবর্ণের আগে Je + arrive মিলে J’arrive হয়।'
+            },
+            {
+              num: 25, fr: 'Acheter', pron: 'আশতে', bn: 'কেনা',
+              forms: {
+                je: { fr: "J'achète", pron: 'জাশে', bn: 'আমি কিনি' },
+                tu: { fr: 'Tu achètes', pron: 'তু আশে', bn: 'তুমি কেনো' },
+                il: { fr: 'Il achète', pron: 'ইল আশে', bn: 'সে কেনে (ছেলে)' },
+                elle: { fr: 'Elle achète', pron: 'এল আশে', bn: 'সে কেনে (মেয়ে)' },
+                on_nous: { fr: 'On achète / Nous achetons', pron: 'অঁ নাশে / নু আশ্তোঁ', bn: 'আমরা কিনি' },
+                vous: { fr: 'Vous achetez', pron: 'ভু আশ্তে', bn: 'আপনি কেনেন / আপনারা কেনেন' },
+                ils: { fr: 'Ils achètent', pron: 'ইল আশে', bn: 'তারা কেনে (ছেলে/মিশ্র)' },
+                elles: { fr: 'Elles achètent', pron: 'এল আশে', bn: 'তারা কেনে (মেয়ে)' }
+              },
+              reason: 'একবচনে “è” থাকায় উচ্চারণ “আশে”, কিন্তু Nous achetons ও Vous achetez-তে “e” সংক্ষিপ্ত হয়ে “আশ্তোঁ / আশ্তে” হয়।'
+            }
+          ],
+          reasons: [
+            'এই ৬টি ভার্ব যুক্ত হলে ছোট বাক্যগুলো সহজেই কারণ, সময়, মতামত ও পছন্দের সাথে লম্বা করে বলা যায়।'
+          ],
+          checklist: [
+            'Penser, Croire, Aimer, Partir, Arriver, Acheter—এই ৬টি ভার্বের রূপ অনুশীলন করেছি।',
+            'Partir (রওনা দেওয়া) ও Arriver (পৌঁছানো)-এর ব্যবহারগত পার্থক্য বুঝেছি।'
+          ]
+        },
+        {
+          id: 'ch10',
+          num: 10,
+          shortLabel: 'অধ্যায় ১০: দীর্ঘ বাক্য',
+          title: 'অধ্যায় ১০: দীর্ঘ বাক্য সাজানোর সূত্র ও উদাহরণ',
+          intro: 'সূত্র: ১. মূল বাক্য → ২. কানেক্টর (parce que, mais, quand, si, et, puis) → ৩. কারণ, সময়, শর্ত বা অতিরিক্ত তথ্য।',
+          sentences: [
+            { fr: "Je ne viens pas aujourd'hui parce que je suis malade.", pron: 'জ্য ন ভিয়াঁ পা ওজুরদুই পার্স ক্য জ্য সুই মালাদ।', bn: 'আমি আজ আসছি না কারণ আমি অসুস্থ।' },
+            { fr: "Quand j'ai du temps libre, j'aime parler français.", pron: 'কঁ জে দু তঁ লিব্র, জেম পার্লে ফ্রঁসে।', bn: 'যখন আমার অবসর সময় থাকে, আমি ফরাসি বলতে পছন্দ করি।' },
+            { fr: "Je pense que c'est une bonne idée, mais il faut attendre.", pron: 'জ্য পঁস ক্য সে উন বন ইদে, মে ইল ফো আতঁদ্র।', bn: 'আমি মনে করি এটা ভালো আইডিয়া, কিন্তু অপেক্ষা করতে হবে।' },
+            { fr: 'Si tu veux, on peut aller ensemble demain.', pron: 'সি তু ভ্য, অঁ প্য আলে অঁসঁব্ল দ্যমঁ।', bn: 'তুমি চাইলে আমরা আগামীকাল একসাথে যেতে পারি।' },
+            { fr: "Je pars à huit heures, puis j'arrive au travail à neuf heures.", pron: 'জ্য পার আ উইত অর, পুই জারিভ ও ত্রাভাই আ নফ অর।', bn: 'আমি আটটায় রওনা দিই, তারপর নয়টায় কাজে পৌঁছাই।' },
+            { fr: "J'ai acheté du pain et de l'eau parce que je n'avais rien à la maison.", pron: 'জে আশতে দু পাঁ এ দ্য লো পার্স ক্য জ্য নাভে রিয়াঁ আ লা মেজঁ।', bn: 'আমি রুটি আর পানি কিনেছি কারণ বাসায় আমার কিছুই ছিল না।' }
+          ],
+          reasons: [
+            'il faut (ইল ফো) মানে “দরকার বা করতে হবে”, ensemble (অঁসঁব্ল) মানে “একসাথে” এবং ne ... rien (ন ... রিয়াঁ) মানে “কিছুই না”।',
+            'একসাথে অনেক জটিল নিয়ম না ভেবে প্রথমে ছোট মূল বাক্য বলে কানেক্টর যোগ করলেই দীর্ঘ বাক্য বলা সহজ হয়।'
+          ],
+          checklist: [
+            'মূল বাক্য + কানেক্টর + অতিরিক্ত অংশের ৩ ধাপের সূত্র বুঝেছি।',
+            'দীর্ঘ বাক্যের উদাহরণগুলো মুখে জোরে উচ্চারণ করেছি।'
+          ]
+        },
+        {
+          id: 'ch11',
+          num: 11,
+          shortLabel: 'অধ্যায় ১১: দীর্ঘ সংলাপ',
+          title: 'অধ্যায় ১১: দীর্ঘ প্যারাগ্রাফ ও বাস্তব কথোপকথন',
+          intro: 'জীবন, কাজ ও ভবিষ্যৎ পরিকল্পনা, দেরি বা সমস্যার ব্যাখ্যা এবং মতামত ও অনুশীলন নিয়ে দীর্ঘ প্যারাগ্রাফ ও সংলাপ।',
+          dialogues: [
+            {
+              title: '১. জীবন, কাজ ও ভবিষ্যৎ পরিকল্পনা (দীর্ঘ প্যারাগ্রাফ)',
+              lines: [
+                { speaker: 'প্যারাগ্রাফ', fr: "Maintenant je travaille ici et j'apprends le français tous les jours. Parfois c'est difficile, mais je continue parce que je veux mieux communiquer au travail. Si tout va bien, je vais rester ici longtemps et aider ma famille.", pron: 'মঁতনঁ জ্য ত্রাভাই ইসি এ জাপ্রঁ ল্য ফ্রঁসে তু লে জুর। পারফোয়া সে দিফিসিল, মে জ্য কঁতিনু পার্স ক্য জ্য ভ্য মিয়্য কঁমুনিকে ও ত্রাভাই। সি তু ভা বিয়াঁ, জ্য ভে রেস্তে ইসি লঁতমঁ এ এদে মা ফামিল।', bn: 'এখন আমি এখানে কাজ করি এবং প্রতিদিন ফরাসি শিখি। মাঝে মাঝে এটা কঠিন, কিন্তু আমি চালিয়ে যাই কারণ আমি কাজে আরও ভালোভাবে যোগাযোগ করতে চাই। সব ঠিক থাকলে আমি এখানে দীর্ঘদিন থাকব এবং আমার পরিবারকে সাহায্য করব।' }
+              ],
+              reason: 'tous les jours (তু লে জুর) মানে “প্রতিদিন”, mieux (মিয়্য) মানে “আরও ভালোভাবে” এবং longtemps (লঁতমঁ) মানে “দীর্ঘদিন”।'
+            },
+            {
+              title: '২. কাজে দেরি বা সমস্যার ব্যাখ্যা (সংলাপ)',
+              lines: [
+                { speaker: 'ম্যানেজার', fr: 'Bonjour, pourquoi tu arrives en retard aujourd’hui ?', pron: 'বঁজুর, পুরকোয়া তু আরিভ অঁ রতার ওজুরদুই?', bn: 'নমস্কার, আজ তুমি দেরিতে পৌঁছোচ্ছো কেন?' },
+                { speaker: 'আপনি', fr: 'Je suis désolé, le métro avait un problème ce matin, alors j’ai attendu longtemps.', pron: 'জ্য সুই দেজলে, ল্য মেত্রো আভে আঁ প্রব্লেম স্য মাতাঁ, আলর জে আতঁদু লঁতমঁ।', bn: 'আমি দুঃখিত, আজ সকালে মেট্রোতে সমস্যা ছিল, তাই আমি অনেকক্ষণ অপেক্ষা করেছি।' },
+                { speaker: 'ম্যানেজার', fr: 'D’accord, tu peux commencer maintenant ?', pron: 'দাকর, তু প্য কঁমঁসে মঁতনঁ?', bn: 'ঠিক আছে, তুমি কি এখন শুরু করতে পারো?' },
+                { speaker: 'আপনি', fr: 'Oui, tout de suite, merci pour votre compréhension.', pron: 'উই, তু দ সুইত, মের্সি পুর ভোত্র কঁপ্রেঁসিয়ঁ।', bn: 'হ্যাঁ, এক্ষুনি, আপনার বোঝার জন্য ধন্যবাদ।' }
+              ],
+              reason: 'en retard (অঁ রতার) মানে “দেরিতে”, tout de suite (তু দ সুইত) মানে “এক্ষুনি/তৎক্ষণাৎ” এবং compréhension মানে “বোঝা/সহানুভূতি”।'
+            },
+            {
+              title: '৩. মতামত, পছন্দ ও অনুশীলন নিয়ে বন্ধুসুলভ আলোচনা (সংলাপ)',
+              lines: [
+                { speaker: 'বন্ধু', fr: 'Tu aimes la vie ici ou tu préfères la maison ?', pron: 'তু এম লা ভি ইসি উ তু প্রেফের লা মেজঁ?', bn: 'তুমি কি এখানকার জীবন পছন্দ করো নাকি বাসা পছন্দ করো?' },
+                { speaker: 'আপনি', fr: "Je crois que c'est bien ici quand on travaille, mais le soir j'aime bien rester à la maison.", pron: 'জ্য ক্রোয়া ক্য সে বিয়াঁ ইসি কঁ অঁ ত্রাভাই, মে ল্য সোয়ার জেম বিয়াঁ রেস্তে আ লা মেজঁ।', bn: 'আমার মনে হয় কাজ করার সময় এখানে ভালো, কিন্তু সন্ধ্যায় আমি বাসায় থাকতে পছন্দ করি।' },
+                { speaker: 'বন্ধু', fr: 'Et tu pratiques le français comment ?', pron: 'এ তু প্রাতিক ল্য ফ্রঁসে কঁমঁ?', bn: 'আর তুমি কীভাবে ফরাসি প্র্যাকটিস করো?' },
+                { speaker: 'আপনি', fr: 'Je répète des phrases tous les jours et je parle avec des collègues.', pron: 'জ্য রেপেতে দে ফ্রাজ তু লে জুর এ জ্য পার্ল আভেক দে কলেগ।', bn: 'আমি প্রতিদিন বাক্য রিপিট করি এবং সহকর্মীদের সাথে কথা বলি।' }
+              ],
+              reason: 'avec (আভেক) মানে “সাথে” এবং collègues (কলেগ) মানে “সহকর্মীগণ”।'
+            }
+          ],
+          reasons: [
+            'দীর্ঘ সংলাপে কারণ (parce que, alors), সময় (ce matin, le soir, tous les jours) ও শর্ত (si) যুক্ত করে কথা স্বাভাবিকভাবে এগিয়ে নেওয়া যায়।'
+          ],
+          checklist: [
+            'ভবিষ্যৎ পরিকল্পনার প্যারাগ্রাফটি পড়েছি।',
+            'দেরির ব্যাখ্যা এবং মতামত ও অনুশীলন বিষয়ক সংলাপগুলো অনুশীলন করেছি।'
+          ]
+        },
+        {
+          id: 'ch12',
+          num: 12,
+          shortLabel: 'অধ্যায় ১২: বাড়তি গাইড',
+          title: 'অধ্যায় ১২: দৈনন্দিন কথাবার্তার বাড়তি গাইড',
+          intro: 'ছোট উত্তর/স্পষ্টীকরণ, বয়স/পরিচয়/সম্পর্ক, ঘড়ির সময় এবং কথা পুনরায় গুছিয়ে বলার বাড়তি বাক্যগুলো নিচে দেওয়া হলো।',
+          sentences: [
+            { fr: "C'est ça. / Pas exactement.", pron: 'সে সা। / পা এগজাক্ত্যমঁ।', bn: 'ঠিক এটাই। / ঠিক তা নয়।' },
+            { fr: 'Peut-être. / Bien sûr.', pron: 'প্য-এত্র। / বিয়াঁ সুর।', bn: 'হয়তো। / অবশ্যই।' },
+            { fr: 'J’ai vingt-huit ans.', pron: 'জে ভাঁত-উইত অঁ।', bn: 'আমার বয়স আঠাশ বছর।' },
+            { fr: 'C’est mon ami / ma collègue.', pron: 'সে মঁ আমি / মা কলেগ।', bn: 'এটি আমার বন্ধু / আমার সহকর্মী।' },
+            { fr: 'Il est dix heures et quart.', pron: 'ইল এ দিস অর এ কার।', bn: 'এখন দশটা পনেরো (সওয়া দশটা)।' },
+            { fr: 'Il est sept heures et demie.', pron: 'ইল এ সেত অর এ দমি।', bn: 'এখন সাতটা ত্রিশ (সাড়ে সাতটা)।' },
+            { fr: 'Il est huit heures moins le quart.', pron: 'ইল এ উইত অর মুয়াঁ ল্য কার।', bn: 'এখন আটটা বাজতে পনেরো মিনিট বাকি (পৌনে আটটা)।' },
+            { fr: 'Je veux dire que...', pron: 'জ্য ভ্য দির ক্য...', bn: 'আমার বলার মানে হলো যে...' },
+            { fr: 'Autrement dit...', pron: 'ওত্র্যমঁ দি...', bn: 'অন্য কথায় বললে...' },
+            { fr: 'Excusez-moi, je me suis trompé.', pron: 'এক্সকিউজে-মুয়া, জ্য ম সুই ত্রঁপে।', bn: 'মাফ করবেন, আমার ভুল হয়ে গেছে।' }
+          ],
+          reasons: [
+            'সময় বলতে et quart (এ কার = ১৫ মিনিট/সওয়া), et demie (এ দমি = ৩০ মিনিট/সাড়ে) এবং moins le quart (মুয়াঁ ল্য কার = ১৫ মিনিট বাকি/পৌনে) ব্যবহৃত হয়।',
+            'কথায় ভুল হলে “je me suis trompé” (জ্য ম সুই ত্রঁপে) এবং ব্যাখ্যা দিতে “je veux dire que...” ব্যবহার করা অত্যন্ত কার্যকর।'
+          ],
+          checklist: [
+            'ছোট উত্তর, বয়স/পরিচয়, ঘড়ির সময় ও কথা স্পষ্ট করার বাড়তি বাক্যগুলো পড়েছি।',
+            'পুরো ১২টি অধ্যায়ের মূল বিষয় ও ভিন্নতার কারণগুলো পর্যালোচনা করেছি।'
+          ]
+        }
+      ],
+      sentenceBuilder: {
+        subjects: [
+          { key: 'je', label: 'Je (জ্য — আমি)', fr: 'Je', pron: 'জ্য', bnActor: 'আমি' },
+          { key: 'tu', label: 'Tu (তু — তুমি)', fr: 'Tu', pron: 'তু', bnActor: 'তুমি' },
+          { key: 'il', label: 'Il (ইল — সে/ছেলে)', fr: 'Il', pron: 'ইল', bnActor: 'সে (ছেলে)' },
+          { key: 'elle', label: 'Elle (এল — সে/মেয়ে)', fr: 'Elle', pron: 'এল', bnActor: 'সে (মেয়ে)' },
+          { key: 'on', label: 'On (অঁ — আমরা)', fr: 'On', pron: 'অঁ', bnActor: 'আমরা' },
+          { key: 'vous', label: 'Vous (ভু — আপনি/আপনারা)', fr: 'Vous', pron: 'ভু', bnActor: 'আপনি/আপনারা' }
+        ],
+        verbs: [
+          {
+            id: 'aller_travail',
+            label: 'কাজে যাওয়া (aller au travail)',
+            forms: {
+              je: { fr: 'vais au travail', pron: 'ভে ও ত্রাভাই', bn: 'কাজে যাই' },
+              tu: { fr: 'vas au travail', pron: 'ভা ও ত্রাভাই', bn: 'কাজে যাও' },
+              il: { fr: 'va au travail', pron: 'ভা ও ত্রাভাই', bn: 'কাজে যায়' },
+              elle: { fr: 'va au travail', pron: 'ভা ও ত্রাভাই', bn: 'কাজে যায়' },
+              on: { fr: 'va au travail', pron: 'ভা ও ত্রাভাই', bn: 'কাজে যাই' },
+              vous: { fr: 'allez au travail', pron: 'জালে ও ত্রাভাই', bn: 'কাজে যান' }
+            },
+            reason: 'à + le মিলে au (ও) হয় এবং Aller ভার্বের রূপ সাবজেক্ট অনুযায়ী বদলায়।'
+          },
+          {
+            id: 'parler_fr',
+            label: 'একটু ফরাসি বলা (parler un peu français)',
+            forms: {
+              je: { fr: 'parle un peu français', pron: 'পার্ল আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলি' },
+              tu: { fr: 'parles un peu français', pron: 'পার্ল আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলো' },
+              il: { fr: 'parle un peu français', pron: 'পার্ল আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলে' },
+              elle: { fr: 'parle un peu français', pron: 'পার্ল আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলে' },
+              on: { fr: 'parle un peu français', pron: 'পার্ল আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলি' },
+              vous: { fr: 'parlez un peu français', pron: 'পার্লে আঁ প্য ফ্রঁসে', bn: 'একটু ফরাসি বলেন' }
+            },
+            reason: 'parle, parles ও parlent-এর উচ্চারণ “পার্ল”, কারণ শেষের -e, -es, -ent নীরব থাকে।'
+          },
+          {
+            id: 'prendre_cafe',
+            label: 'কফি নেওয়া (prendre un café)',
+            forms: {
+              je: { fr: 'prends un café', pron: 'প্রঁ আঁ কাফে', bn: 'কফি নিই' },
+              tu: { fr: 'prends un café', pron: 'প্রঁ আঁ কাফে', bn: 'কফি নাও' },
+              il: { fr: 'prend un café', pron: 'প্রঁ আঁ কাফে', bn: 'কফি নেয়' },
+              elle: { fr: 'prend un café', pron: 'প্রঁ আঁ কাফে', bn: 'কফি নেয়' },
+              on: { fr: 'prend un café', pron: 'প্রঁ আঁ কাফে', bn: 'কফি নিই' },
+              vous: { fr: 'prenez un café', pron: 'প্রনে আঁ কাফে', bn: 'কফি নেন' }
+            },
+            reason: 'পানীয় বা খাবার নেওয়া বোঝাতে Prendre বসে; একবচনে d ও s উচ্চারিত হয় না।'
+          },
+          {
+            id: 'penser_bien',
+            label: 'ভালো মনে করা (penser que c’est bien)',
+            forms: {
+              je: { fr: "pense que c'est bien", pron: 'পঁস ক্য সে বিয়াঁ', bn: 'মনে করি এটা ভালো' },
+              tu: { fr: "penses que c'est bien", pron: 'পঁস ক্য সে বিয়াঁ', bn: 'মনে করো এটা ভালো' },
+              il: { fr: "pense que c'est bien", pron: 'পঁস ক্য সে বিয়াঁ', bn: 'মনে করে এটা ভালো' },
+              elle: { fr: "pense que c'est bien", pron: 'পঁস ক্য সে বিয়াঁ', bn: 'মনে করে এটা ভালো' },
+              on: { fr: "pense que c'est bien", pron: 'পঁস ক্য সে বিয়াঁ', bn: 'মনে করি এটা ভালো' },
+              vous: { fr: "pensez que c'est bien", pron: 'পঁসে ক্য সে বিয়াঁ', bn: 'মনে করেন এটা ভালো' }
+            },
+            reason: 'মতামত যুক্ত করতে Penser que + বাক্য ব্যবহার করা যায়।'
+          }
+        ],
+        tails: [
+          { id: 'today', label: 'আজ (aujourd’hui)', fr: "aujourd'hui", pron: 'ওজুরদুই', bn: 'আজ' },
+          { id: 'tomorrow', label: 'আগামীকাল (demain)', fr: 'demain', pron: 'দ্যমঁ', bn: 'আগামীকাল' },
+          { id: 'now', label: 'এখন (maintenant)', fr: 'maintenant', pron: 'মঁতনঁ', bn: 'এখন' },
+          { id: 'because_tired', label: 'কারণ আমি ক্লান্ত (parce que je suis fatigué)', fr: 'parce que je suis fatigué', pron: 'পার্স ক্য জ্য সুই ফাতিগে', bn: 'কারণ আমি ক্লান্ত' },
+          { id: 'but_later', label: 'কিন্তু পরে (mais plus tard)', fr: 'mais plus tard', pron: 'মে প্লু তার', bn: 'কিন্তু পরে' }
+        ]
+      },
+      quiz: [
+        {
+          q: '“আমার আছে” বোঝাতে ফরাসিতে কোন রূপটি সঠিক?',
+          options: ['Je suis (জ্য সুই)', "J'ai (জে)", 'Je vais (জ্য ভে)'],
+          answer: 1,
+          explain: "মালিকানা বা কিছু থাকা বোঝাতে Avoir-এর রূপ J'ai (জে) বসে; পাশাপাশি দুটি স্বরবর্ণ থাকায় e বাদ পড়ে অ্যাপোস্ট্রফি বসেছে।"
+        },
+        {
+          q: 'কথ্য ভাষায় “আমরা যাই” বলতে ফরাসিরা সবচেয়ে বেশি কোনটি ব্যবহার করে?',
+          options: ['On va (অঁ ভা)', 'Ils vont (ইল ভোঁ)', 'Vous allez (ভু জালে)'],
+          answer: 0,
+          explain: 'দৈনন্দিন কথ্য ভাষায় Nous-এর বদলে On (অঁ) বেশি ব্যবহৃত হয়, কারণ এর ভার্ব রূপ Il/Elle-এর মতো সহজ।'
+        },
+        {
+          q: 'ফরাসিতে “৮০” (Quatre-vingts) কীভাবে গঠিত হয়েছে?',
+          options: ['৬০ + ২০', '৪ × ২০ (চার বিশ)', '৮ × ১০'],
+          answer: 1,
+          explain: 'ফরাসি সংখ্যায় ৮০ হলো ৪ × ২০ (Quatre-vingts), ৭০ হলো ৬০ + ১০ (Soixante-dix) এবং ৯০ হলো ৪ × ২০ + ১০ (Quatre-vingt-dix)।'
+        },
+        {
+          q: '“আমি কাজে যাই” — এর সঠিক ফরাসি বাক্য কোনটি?',
+          options: ['Je vais à le travail.', 'Je vais au travail.', 'Je fais au travail.'],
+          answer: 1,
+          explain: 'à এবং le একসাথে সংকুচিত হয়ে au (ও) হয় — Je vais au travail (জ্য ভে ও ত্রাভাই)।'
+        },
+        {
+          q: 'মেয়ে যদি নিজের ভাইয়ের কথা বলে, তবে “তার ভাই” কীভাবে বলবে?',
+          options: ['sa frère (সা ফ্রের)', 'son frère (সঁ ফ্রের)', 'leur frère (লর ফ্রের)'],
+          answer: 1,
+          explain: 'son / sa / ses নির্ভর করে যে ব্যক্তি বা বস্তুর কথা বলা হচ্ছে সেটি পুংলিঙ্গ না স্ত্রীলিঙ্গ তার ওপর; frère পুংলিঙ্গ হওয়ায় son frère হয়।'
+        },
+        {
+          q: 'ঘড়িতে “সাতটা ত্রিশ (সাড়ে সাতটা)” বোঝাতে কোনটি সঠিক?',
+          options: ['Il est sept heures et demie.', 'Il est sept heures moins le quart.', 'Il est dix heures et quart.'],
+          answer: 0,
+          explain: '৩০ মিনিট বা আধা ঘণ্টার জন্য et demie (এ দমি) ব্যবহৃত হয়।'
+        }
+      ]
+    };
+
+    /* =====================================================================
+       2. APPLICATION STATE, PERSISTENCE & AUDIO ENGINE
+       ===================================================================== */
+    const STORAGE_KEY = 'french_complete_learning_app_v1';
+    const appState = {
+      selectedChapterId: 'ALL',
+      speechRate: 1.0,
+      darkTheme: false,
+      checklist: {},
+      quizAnswers: {}
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.selectedChapterId) appState.selectedChapterId = parsed.selectedChapterId;
+        if (typeof parsed.speechRate === 'number') appState.speechRate = parsed.speechRate;
+        if (typeof parsed.darkTheme === 'boolean') appState.darkTheme = parsed.darkTheme;
+        if (parsed.checklist && typeof parsed.checklist === 'object') appState.checklist = parsed.checklist;
+        if (parsed.quizAnswers && typeof parsed.quizAnswers === 'object') appState.quizAnswers = parsed.quizAnswers;
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedChapterId: appState.selectedChapterId,
+          speechRate: appState.speechRate,
+          darkTheme: appState.darkTheme,
+          checklist: appState.checklist,
+          quizAnswers: appState.quizAnswers
+        }));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    let toastTimer = null;
+    function showMessage(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('visible');
+      }, 2800);
+    }
+
+    function speakFr(text) {
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          showMessage('এই ব্রাউজারে ফরাসি অডিও উচ্চারণ সাপোর্ট নেই।');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleaned = String(text).replace(/\(.*?\)/g, '').split('/')[0].trim();
+        if (!cleaned) return;
+        const utterance = new SpeechSynthesisUtterance(cleaned);
+        utterance.lang = 'fr-FR';
+        utterance.rate = appState.speechRate;
+        utterance.onerror = () => {
+          showMessage('ফরাসি অডিও প্লে করা সম্ভব হয়নি।');
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        showMessage('অডিও চালানোর সময় সমস্যা হয়েছে।');
+      }
+    }
+
+    function makeAudioButton(frText) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-audio';
+      btn.title = 'ফরাসি উচ্চারণ শুনুন';
+      btn.textContent = '🔊 শুনুন';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakFr(frText);
+      });
+      return btn;
+    }
+
+    function makeReasonBlock(reasons) {
+      const box = document.createElement('div');
+      box.className = 'reason-box';
+      const title = document.createElement('p');
+      title.className = 'reason-title';
+      title.textContent = 'ভিন্নতার কারণ:';
+      box.appendChild(title);
+
+      const ul = document.createElement('ul');
+      reasons.forEach((r) => {
+        const li = document.createElement('li');
+        li.textContent = r;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      return box;
+    }
+
+    /* =====================================================================
+       3. RENDERING CHAPTERS, NAVIGATION, BUILDER & QUIZ
+       ===================================================================== */
+    function renderSidebarNav() {
+      const navList = document.getElementById('chapterNavList');
+      navList.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `nav-item ${appState.selectedChapterId === 'ALL' ? 'active' : ''}`;
+      allBtn.innerHTML = `<span>সব অধ্যায় (১–১২)</span><span class="nav-badge">পূর্ণ</span>`;
+      allBtn.addEventListener('click', () => {
+        appState.selectedChapterId = 'ALL';
+        persistState();
+        renderSidebarNav();
+        renderChapters();
+        document.getElementById('sidebarNav').classList.remove('open');
+      });
+      navList.appendChild(allBtn);
+
+      CURRICULUM.chapters.forEach((ch) => {
+        const totalChecks = ch.checklist.length;
+        const doneChecks = ch.checklist.filter((_, idx) => Boolean(appState.checklist[`${ch.id}_${idx}`])).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-item ${appState.selectedChapterId === ch.id ? 'active' : ''}`;
+        btn.innerHTML = `<span>${ch.shortLabel}</span><span class="nav-badge">${doneChecks}/${totalChecks}</span>`;
+        btn.addEventListener('click', () => {
+          appState.selectedChapterId = ch.id;
+          persistState();
+          renderSidebarNav();
+          renderChapters();
+          document.getElementById('sidebarNav').classList.remove('open');
+          document.getElementById(ch.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        navList.appendChild(btn);
+      });
+
+      const quizBtn = document.createElement('button');
+      quizBtn.type = 'button';
+      quizBtn.className = 'nav-item';
+      quizBtn.innerHTML = `<span>কুইজ ও স্কোর</span><span class="nav-badge">যাচাই</span>`;
+      quizBtn.addEventListener('click', () => {
+        document.getElementById('sidebarNav').classList.remove('open');
+        document.getElementById('quizSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      navList.appendChild(quizBtn);
+    }
+
+    function renderChapters() {
+      const container = document.getElementById('chaptersContainer');
+      container.innerHTML = '';
+
+      const visibleChapters = appState.selectedChapterId === 'ALL'
+        ? CURRICULUM.chapters
+        : CURRICULUM.chapters.filter((c) => c.id === appState.selectedChapterId);
+
+      visibleChapters.forEach((ch) => {
+        const section = document.createElement('section');
+        section.id = ch.id;
+        section.className = 'card chapter-section';
+
+        const header = document.createElement('div');
+        header.className = 'chapter-header';
+        header.innerHTML = `
+          <div>
+            <span class="chapter-tag">অধ্যায় ${ch.num}</span>
+            <h2 class="chapter-title">${ch.title}</h2>
+            <p class="chapter-intro">${ch.intro}</p>
+          </div>
+        `;
+        section.appendChild(header);
+
+        // Chapter 1: Alphabet + 3 Pronunciation Rules
+        if (ch.alphabet) {
+          const grid = document.createElement('div');
+          grid.className = 'alphabet-grid';
+          ch.alphabet.forEach((item) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'alpha-tile';
+            tile.innerHTML = `
+              <span class="alpha-letter">${item.letter}</span>
+              <span class="bn-pron">(${item.pron})</span>
+            `;
+            tile.addEventListener('click', () => speakFr(item.letter));
+            grid.appendChild(tile);
+          });
+          section.appendChild(grid);
+
+          const rulesWrap = document.createElement('div');
+          rulesWrap.style.marginTop = '16px';
+          ch.rules.forEach((rule) => {
+            const rc = document.createElement('div');
+            rc.className = 'rule-card';
+            rc.innerHTML = `
+              <p style="margin:0 0 4px; font-weight:700;">${rule.title}</p>
+              <p style="margin:0 0 4px; font-size:0.88rem;"><strong>উদাহরণ:</strong> <span class="fr-word">${rule.example}</span></p>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-muted);"><strong>কারণ:</strong> ${rule.reason}</p>
+            `;
+            rulesWrap.appendChild(rc);
+          });
+          section.appendChild(rulesWrap);
+        }
+
+        // Chapter 2: Subject Pronouns Table
+        if (ch.subjects) {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          const tbl = document.createElement('table');
+          tbl.innerHTML = `
+            <thead>
+              <tr>
+                <th>ফরাসি সাবজেক্ট</th>
+                <th>বাংলা উচ্চারণ</th>
+                <th>বাংলা অর্থ</th>
+                <th>ব্যবহারের নোট</th>
+                <th>অডিও</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+          const tbody = tbl.querySelector('tbody');
+          ch.subjects.forEach((s) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><span class="fr-word">${s.fr}</span></td>
+              <td><span class="bn-pron">(${s.pron})</span></td>
+              <td><span class="bn-meaning">${s.bn}</span></td>
+              <td>${s.note}</td>
+              <td></td>
+            `;
+            tr.lastElementChild.appendChild(makeAudioButton(s.fr));
+            tbody.appendChild(tr);
+          });
+          wrap.appendChild(tbl);
+          section.appendChild(wrap);
+        }
+
+        // Chapters 3 & 9: Conjugated Verbs
+        if (ch.verbs) {
+          const subjectCols = [
+            ['je', 'Je (আমি)'],
+            ['tu', 'Tu (তুমি)'],
+            ['il', 'Il (সে-ছেলে)'],
+            ['elle', 'Elle (সে-মেয়ে)'],
+            ['on_nous', 'On / Nous (আমরা)'],
+            ['vous', 'Vous (আপনি/আপনারা)'],
+            ['ils', 'Ils (তারা-মিশ্র)'],
+            ['elles', 'Elles (তারা-মেয়ে)']
+          ];
+
+          ch.verbs.forEach((v) => {
+            const block = document.createElement('div');
+            block.className = 'verb-block';
+
+            const top = document.createElement('div');
+            top.className = 'verb-top';
+            top.innerHTML = `
+              <div>
+                <span class="fr-word" style="font-size:1.05rem;">${v.num}. ${v.fr}</span>
+                <span class="bn-pron">(${v.pron})</span>
+                <span class="bn-meaning">— ${v.bn}</span>
+              </div>
+            `;
+            top.appendChild(makeAudioButton(v.fr));
+            block.appendChild(top);
+
+            const wrap = document.createElement('div');
+            wrap.className = 'table-wrap';
+            const tbl = document.createElement('table');
+            tbl.innerHTML = `
+              <thead>
+                <tr>
+                  <th>সাবজেক্ট</th>
+                  <th>ফরাসি রূপ</th>
+                  <th>বাংলা উচ্চারণ</th>
+                  <th>বাংলা অর্থ</th>
+                  <th>অডিও</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            `;
+            const tbody = tbl.querySelector('tbody');
+            subjectCols.forEach(([key, label]) => {
+              const f = v.forms[key];
+              if (!f) return;
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td><strong>${label}</strong></td>
+                <td><span class="fr-word">${f.fr}</span></td>
+                <td><span class="bn-pron">(${f.pron})</span></td>
+                <td><span class="bn-meaning">${f.bn}</span></td>
+                <td></td>
+              `;
+              tr.lastElementChild.appendChild(makeAudioButton(f.fr));
+              tbody.appendChild(tr);
+            });
+            wrap.appendChild(tbl);
+            block.appendChild(wrap);
+
+            const vReason = document.createElement('p');
+            vReason.style.margin = '8px 0 0';
+            vReason.style.fontSize = '0.84rem';
+            vReason.innerHTML = `<strong>এই ভার্বের ভিন্নতার কারণ:</strong> ${v.reason}`;
+            block.appendChild(vReason);
+
+            section.appendChild(block);
+          });
+        }
+
+        // Chapter 4: Numbers
+        if (ch.numbers) {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          const tbl = document.createElement('table');
+          tbl.innerHTML = `
+            <thead>
+              <tr>
+                <th>সংখ্যা</th>
+                <th>ফরাসি</th>
+                <th>বাংলা উচ্চারণ</th>
+                <th>বাংলা অর্থ</th>
+                <th>অডিও</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+          const tbody = tbl.querySelector('tbody');
+          ch.numbers.forEach((n) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${n.num}</strong></td>
+              <td><span class="fr-word">${n.fr}</span></td>
+              <td><span class="bn-pron">(${n.pron})</span></td>
+              <td><span class="bn-meaning">${n.bn}</span></td>
+              <td></td>
+            `;
+            tr.lastElementChild.appendChild(makeAudioButton(n.fr));
+            tbody.appendChild(tr);
+          });
+          wrap.appendChild(tbl);
+          section.appendChild(wrap);
+        }
+
+        // Chapters 5 & 8: Vocabulary / Connectors & Possessives
+        if (ch.vocab) {
+          const list = document.createElement('div');
+          list.className = 'phrase-list';
+          ch.vocab.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'phrase-card';
+            card.innerHTML = `
+              <div>
+                <div><span class="fr-word">${item.fr}</span> <span class="bn-pron">(${item.pron})</span></div>
+                <div class="bn-meaning" style="font-size:0.88rem; margin-top:2px;">— ${item.bn}</div>
+              </div>
+            `;
+            card.appendChild(makeAudioButton(item.fr));
+            list.appendChild(card);
+          });
+          section.appendChild(list);
+        }
+
+        // Chapters 6, 10 & 12: Sentences
+        if (ch.sentences) {
+          const list = document.createElement('div');
+          list.className = 'phrase-list';
+          ch.sentences.forEach((s) => {
+            const card = document.createElement('div');
+            card.className = 'phrase-card';
+            card.innerHTML = `
+              <div>
+                <div class="fr-word">${s.fr}</div>
+                <div class="bn-pron" style="font-size:0.84rem;">(${s.pron})</div>
+                <div class="bn-meaning" style="font-size:0.88rem; margin-top:2px;">— ${s.bn}</div>
+              </div>
+            `;
+            card.appendChild(makeAudioButton(s.fr));
+            list.appendChild(card);
+          });
+          section.appendChild(list);
+        }
+
+        // Chapters 7 & 11: Paragraphs & Dialogues
+        if (ch.dialogues) {
+          ch.dialogues.forEach((dlg) => {
+            const box = document.createElement('div');
+            box.className = 'dialogue-box';
+
+            const h3 = document.createElement('h3');
+            h3.className = 'dialogue-title';
+            h3.textContent = dlg.title;
+            box.appendChild(h3);
+
+            dlg.lines.forEach((line) => {
+              const row = document.createElement('div');
+              row.className = 'dialogue-line';
+              row.innerHTML = `
+                <div>
+                  <div><span class="speaker-pill">${line.speaker}</span><span class="fr-word">${line.fr}</span></div>
+                  <div class="bn-pron" style="font-size:0.84rem; margin-top:2px;">(${line.pron})</div>
+                  <div class="bn-meaning" style="font-size:0.88rem; margin-top:2px;">— ${line.bn}</div>
+                </div>
+              `;
+              row.appendChild(makeAudioButton(line.fr));
+              box.appendChild(row);
+            });
+
+            if (dlg.reason) {
+              const rNote = document.createElement('p');
+              rNote.style.margin = '8px 0 0';
+              rNote.style.fontSize = '0.84rem';
+              rNote.innerHTML = `<strong>ভিন্নতার কারণ:</strong> ${dlg.reason}`;
+              box.appendChild(rNote);
+            }
+
+            section.appendChild(box);
+          });
+        }
+
+        // Chapter Reasons Box
+        if (ch.reasons && ch.reasons.length > 0) {
+          section.appendChild(makeReasonBlock(ch.reasons));
+        }
+
+        // Per-chapter Practice Checklist (persisted in localStorage)
+        if (ch.checklist && ch.checklist.length > 0) {
+          const checkBox = document.createElement('div');
+          checkBox.className = 'checklist-box';
+          const checkTitle = document.createElement('p');
+          checkTitle.style.margin = '0 0 8px';
+          checkTitle.style.fontWeight = '700';
+          checkTitle.style.fontSize = '0.9rem';
+          checkTitle.textContent = 'অনুশীলন চেকলিস্ট:';
+          checkBox.appendChild(checkTitle);
+
+          ch.checklist.forEach((cText, idx) => {
+            const key = `${ch.id}_${idx}`;
+            const label = document.createElement('label');
+            label.className = 'checklist-item';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = Boolean(appState.checklist[key]);
+            cb.addEventListener('change', () => {
+              appState.checklist[key] = cb.checked;
+              persistState();
+              renderSidebarNav();
+            });
+            const span = document.createElement('span');
+            span.textContent = cText;
+            if (cb.checked) span.style.textDecoration = 'line-through';
+            label.appendChild(cb);
+            label.appendChild(span);
+            checkBox.appendChild(label);
+          });
+
+          section.appendChild(checkBox);
+        }
+
+        container.appendChild(section);
+      });
+    }
+
+    function initSentenceBuilder() {
+      const subSel = document.getElementById('sbSubjectSelect');
+      const verbSel = document.getElementById('sbVerbSelect');
+      const tailSel = document.getElementById('sbTailSelect');
+      const outBox = document.getElementById('sbOutputBox');
+
+      CURRICULUM.sentenceBuilder.subjects.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.key;
+        opt.textContent = s.label;
+        subSel.appendChild(opt);
+      });
+
+      CURRICULUM.sentenceBuilder.verbs.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        verbSel.appendChild(opt);
+      });
+
+      CURRICULUM.sentenceBuilder.tails.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.label;
+        tailSel.appendChild(opt);
+      });
+
+      function updateBuilderOutput() {
+        const sub = CURRICULUM.sentenceBuilder.subjects.find((x) => x.key === subSel.value) || CURRICULUM.sentenceBuilder.subjects[0];
+        const verb = CURRICULUM.sentenceBuilder.verbs.find((x) => x.id === verbSel.value) || CURRICULUM.sentenceBuilder.verbs[0];
+        const tail = CURRICULUM.sentenceBuilder.tails.find((x) => x.id === tailSel.value) || CURRICULUM.sentenceBuilder.tails[0];
+
+        const vForm = verb.forms[sub.key] || verb.forms.je;
+        const fullFr = `${sub.fr} ${vForm.fr} ${tail.fr}.`;
+        const fullPron = `${sub.pron} ${vForm.pron} ${tail.pron}।`;
+        const fullBn = `${sub.bnActor} ${vForm.bn} — ${tail.bn}।`;
+
+        outBox.innerHTML = '';
+        const topRow = document.createElement('div');
+        topRow.style.display = 'flex';
+        topRow.style.justifyContent = 'space-between';
+        topRow.style.alignItems = 'flex-start';
+        topRow.style.gap = '10px';
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <div class="fr-word" style="font-size:1.1rem;">${fullFr}</div>
+          <div class="bn-pron" style="font-size:0.9rem; margin-top:2px;">(${fullPron})</div>
+          <div class="bn-meaning" style="font-size:0.95rem; margin-top:4px;">— ${fullBn}</div>
+          <div style="font-size:0.84rem; margin-top:8px;"><strong>ভিন্নতার কারণ:</strong> ${verb.reason}</div>
+        `;
+
+        topRow.appendChild(info);
+        topRow.appendChild(makeAudioButton(fullFr));
+        outBox.appendChild(topRow);
+      }
+
+      subSel.addEventListener('change', updateBuilderOutput);
+      verbSel.addEventListener('change', updateBuilderOutput);
+      tailSel.addEventListener('change', updateBuilderOutput);
+      updateBuilderOutput();
+    }
+
+    function renderQuiz() {
+      const listEl = document.getElementById('quizQuestionsList');
+      const summaryEl = document.getElementById('quizScoreSummary');
+      listEl.innerHTML = '';
+
+      let answered = 0;
+      let score = 0;
+
+      CURRICULUM.quiz.forEach((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        if (typeof chosen === 'number') {
+          answered++;
+          if (chosen === item.answer) score++;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const qText = document.createElement('p');
+        qText.style.margin = '0';
+        qText.style.fontWeight = '700';
+        qText.textContent = `${qIdx + 1}. ${item.q}`;
+        card.appendChild(qText);
+
+        const optsRow = document.createElement('div');
+        optsRow.className = 'quiz-options';
+
+        item.options.forEach((optLabel, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          if (typeof chosen === 'number') {
+            if (oIdx === item.answer) btn.classList.add('correct');
+            else if (oIdx === chosen) btn.classList.add('wrong');
+          }
+          btn.textContent = optLabel;
+          btn.addEventListener('click', () => {
+            appState.quizAnswers[qIdx] = oIdx;
+            persistState();
+            renderQuiz();
+          });
+          optsRow.appendChild(btn);
+        });
+
+        card.appendChild(optsRow);
+
+        if (typeof chosen === 'number') {
+          const fb = document.createElement('div');
+          fb.className = 'quiz-feedback';
+          const isCorrect = chosen === item.answer;
+          fb.innerHTML = `<strong>${isCorrect ? 'সঠিক উত্তর!' : 'ভিন্নতার কারণ ও ব্যাখ্যা:'}</strong> ${item.explain}`;
+          card.appendChild(fb);
+        }
+
+        listEl.appendChild(card);
+      });
+
+      summaryEl.innerHTML = `<strong>বর্তমান স্কোর:</strong> ${score} / ${CURRICULUM.quiz.length} সঠিক (${answered}টি প্রশ্নের উত্তর দেওয়া হয়েছে)`;
+    }
+
+    /* =====================================================================
+       4. INSTANT SEARCH ACROSS ALL CHAPTERS, VERBS, VOCAB & DIALOGUES
+       ===================================================================== */
+    function runInstantSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      const searchCard = document.getElementById('searchResultsCard');
+      const searchBody = document.getElementById('searchResultsBody');
+      const searchCount = document.getElementById('searchCount');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      clearBtn.style.display = q ? 'block' : 'none';
+
+      if (!q) {
+        searchCard.style.display = 'none';
+        searchBody.innerHTML = '';
+        return;
+      }
+
+      const results = [];
+
+      CURRICULUM.chapters.forEach((ch) => {
+        if (ch.subjects) {
+          ch.subjects.forEach((s) => {
+            if ([s.fr, s.pron, s.bn, s.note].some((v) => v.toLowerCase().includes(q))) {
+              results.push({ tag: ch.shortLabel, fr: s.fr, pron: s.pron, bn: `${s.bn} — ${s.note}` });
+            }
+          });
+        }
+        if (ch.verbs) {
+          ch.verbs.forEach((v) => {
+            if ([v.fr, v.pron, v.bn, v.reason].some((val) => val.toLowerCase().includes(q))) {
+              results.push({ tag: `${ch.shortLabel}: ${v.fr}`, fr: v.fr, pron: v.pron, bn: `${v.bn} — ${v.reason}` });
+            }
+            Object.values(v.forms).forEach((f) => {
+              if ([f.fr, f.pron, f.bn].some((val) => val.toLowerCase().includes(q))) {
+                results.push({ tag: `${ch.shortLabel}: ${v.fr}`, fr: f.fr, pron: f.pron, bn: f.bn });
+              }
+            });
+          });
+        }
+        if (ch.numbers) {
+          ch.numbers.forEach((n) => {
+            if ([n.num, n.fr, n.pron, n.bn].some((val) => val.toLowerCase().includes(q))) {
+              results.push({ tag: ch.shortLabel, fr: `${n.num} — ${n.fr}`, pron: n.pron, bn: n.bn });
+            }
+          });
+        }
+        if (ch.vocab) {
+          ch.vocab.forEach((item) => {
+            if ([item.fr, item.pron, item.bn].some((val) => val.toLowerCase().includes(q))) {
+              results.push({ tag: ch.shortLabel, fr: item.fr, pron: item.pron, bn: item.bn });
+            }
+          });
+        }
+        if (ch.sentences) {
+          ch.sentences.forEach((s) => {
+            if ([s.fr, s.pron, s.bn].some((val) => val.toLowerCase().includes(q))) {
+              results.push({ tag: ch.shortLabel, fr: s.fr, pron: s.pron, bn: s.bn });
+            }
+          });
+        }
+        if (ch.dialogues) {
+          ch.dialogues.forEach((dlg) => {
+            dlg.lines.forEach((line) => {
+              if ([line.fr, line.pron, line.bn, dlg.title, line.speaker].some((val) => val.toLowerCase().includes(q))) {
+                results.push({ tag: `${ch.shortLabel} (${line.speaker})`, fr: line.fr, pron: line.pron, bn: line.bn });
+              }
+            });
+          });
+        }
+      });
+
+      searchCard.style.display = 'block';
+      searchCount.textContent = String(results.length);
+      searchBody.innerHTML = '';
+
+      if (results.length === 0) {
+        searchBody.innerHTML = '<p style="color:var(--text-muted);">এই শব্দ বা বাক্যের সাথে মিলে এমন কোনো ফলাফল পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'phrase-list';
+      results.slice(0, 40).forEach((res) => {
+        const card = document.createElement('div');
+        card.className = 'phrase-card';
+        card.innerHTML = `
+          <div>
+            <span class="speaker-pill" style="margin-bottom:4px;">${res.tag}</span>
+            <div class="fr-word">${res.fr}</div>
+            <div class="bn-pron" style="font-size:0.84rem;">(${res.pron})</div>
+            <div class="bn-meaning" style="font-size:0.88rem; margin-top:2px;">— ${res.bn}</div>
+          </div>
+        `;
+        card.appendChild(makeAudioButton(res.fr));
+        list.appendChild(card);
+      });
+      searchBody.appendChild(list);
+    }
+
+    /* =====================================================================
+       5. INITIALIZATION & GLOBAL EVENT LISTENERS
+       ===================================================================== */
+    function syncThemeUI() {
+      document.body.classList.toggle('dark-theme', appState.darkTheme);
+    }
+
+    function syncSpeedUI() {
+      const btn = document.getElementById('speedToggleBtn');
+      if (!btn) return;
+      btn.textContent = appState.speechRate === 0.65 ? 'গতি: ধীর (0.65x)' : 'গতি: স্বাভাবিক (1.0x)';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      syncThemeUI();
+      syncSpeedUI();
+
+      document.getElementById('speedToggleBtn').addEventListener('click', () => {
+        appState.speechRate = appState.speechRate === 1.0 ? 0.65 : 1.0;
+        persistState();
+        syncSpeedUI();
+        showMessage(appState.speechRate === 0.65 ? 'ধীর উচ্চারণ (0.65x) চালু হয়েছে।' : 'স্বাভাবিক উচ্চারণ (1.0x) চালু হয়েছে।');
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        appState.darkTheme = !appState.darkTheme;
+        persistState();
+        syncThemeUI();
+        showMessage(appState.darkTheme ? 'ডার্ক থিম সক্রিয় হয়েছে।' : 'লাইট থিম সক্রিয় হয়েছে।');
+      });
+
+      document.getElementById('printPdfBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('mobileNavBtn').addEventListener('click', () => {
+        document.getElementById('sidebarNav').classList.toggle('open');
+      });
+
+      document.getElementById('showAllChaptersBtn').addEventListener('click', () => {
+        appState.selectedChapterId = 'ALL';
+        persistState();
+        renderSidebarNav();
+        renderChapters();
+        showMessage('সব ১২টি অধ্যায় দেখানো হচ্ছে।');
+      });
+
+      const searchInput = document.getElementById('globalSearchInput');
+      searchInput.addEventListener('input', (e) => runInstantSearch(e.target.value));
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        runInstantSearch('');
+      });
+
+      document.getElementById('closeSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        runInstantSearch('');
+      });
+
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        appState.quizAnswers = {};
+        persistState();
+        renderQuiz();
+        showMessage('কুইজ রিসেট করা হয়েছে।');
+      });
+
+      renderSidebarNav();
+      renderChapters();
+      initSentenceBuilder();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
